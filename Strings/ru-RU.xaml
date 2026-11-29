@@ -2696,4 +2696,7 @@ KillerPDF не будет создавать две установленные �
     <sys:String x:Key="Str_WhatsNew_Removed">Удалено</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Устарело</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показывать список изменений после обновлений</sys:String>
+    <sys:String x:Key="Str_Offline_RemotePdf">Открытие PDF по сетевой ссылке отключено. Откройте локальный файл.</sys:String>
+    <sys:String x:Key="Str_Offline_ExternalLink">Внешние ссылки отключены в автономном режиме.</sys:String>
+    <sys:String x:Key="Str_Offline_Timestamp">Удалённые серверы доверенных меток времени отключены в автономном режиме.</sys:String>
 </ResourceDictionary>

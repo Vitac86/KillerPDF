@@ -244,15 +244,16 @@ namespace KillerPDF
 
             // --- Trusted timestamp: the explanation rides in the tooltip ----------------------------
             column.Children.Add(Layout.Divider());
-            _timestamp = SectionToggle(L("Str_Sign_Timestamp"), App.GetSetting("SignTimestamp") == "1");
-            _timestamp.ToolTip = L("Str_Sign_TimestampHint");
-            AutomationProperties.SetHelpText(_timestamp, L("Str_Sign_TimestampHint"));
+            _timestamp = SectionToggle(L("Str_Sign_Timestamp"), false);
+            _timestamp.IsEnabled = false;
+            _timestamp.ToolTip = L("Str_Offline_Timestamp");
+            AutomationProperties.SetHelpText(_timestamp, L("Str_Offline_Timestamp"));
             column.Children.Add(HeaderRow(_timestamp));
             _timestampServer = Field(App.GetSetting("SignTimestampServer") is { Length: > 0 } savedServer
                 ? savedServer : DefaultTimestampServer, L("Str_Sign_TimestampServer"));
-            _timestampServer.ToolTip = L("Str_Sign_TimestampHint");
+            _timestampServer.ToolTip = L("Str_Offline_Timestamp");
             ToolTipService.SetShowOnDisabled(_timestampServer, true);
-            AutomationProperties.SetHelpText(_timestampServer, L("Str_Sign_TimestampHint"));
+            AutomationProperties.SetHelpText(_timestampServer, L("Str_Offline_Timestamp"));
             var server = Layout.Labeled(L("Str_Sign_TimestampServer"), _timestampServer);
             server.Margin = new Thickness(0);
             column.Children.Add(server);

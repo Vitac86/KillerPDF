@@ -26,6 +26,10 @@ namespace KillerPDF.Services.Signing
             ArgumentNullException.ThrowIfNull(cert);
             ArgumentNullException.ThrowIfNull(info);
 
+            // Reject explicitly; never silently omit a requested trusted timestamp.
+            if (!string.IsNullOrWhiteSpace(info.TimestampServer))
+                throw new InvalidOperationException("Remote timestamp authorities are disabled in PDF Office.");
+
             if (!cert.HasPrivateKey)
                 throw new InvalidOperationException(
                     "The selected certificate has no private key, so it cannot sign.");

@@ -69,10 +69,7 @@ namespace KillerPDF.Shell
             }
             if (ProtocolRegistrar.TryGetTargetUrl(path, out var target, out var rejection) && target != null)
             {
-                if (!ConfirmBrowserHost(target)) return;
-                _externalOpenInFlight++;
-                try { await OpenProtocolUrlAsync(target); }
-                finally { _externalOpenInFlight--; }
+                await OpenProtocolUrlAsync(target);
                 return;
             }
             // #267 follow-up: say why a killerpdf: launch was refused. Without this the browser
@@ -197,44 +194,12 @@ namespace KillerPDF.Shell
         private Task<bool> ConfirmBrowserRedirectAsync(System.Uri next)
             => Dispatcher.InvokeAsync(() => ConfirmBrowserHost(next)).Task;
 
-        private async Task OpenProtocolUrlAsync(System.Uri target)
+        private Task OpenProtocolUrlAsync(System.Uri target)
         {
-            string temp = App.MakeTempFile("browser");
-            try
-            {
-                // Redirects go through the gate, which asks again before the download moves to another host.
-                var guard = PublicAddressGuard.CreateHandler();
-                guard.AllowAutoRedirect = false;
-                using var http = new HttpClient(new BrowserRedirects(guard, ConfirmBrowserRedirectAsync)) { Timeout = System.TimeSpan.FromSeconds(90) };
-                const long MaxBytes = 256L * 1024 * 1024;
-                using (var output = File.Create(temp))
-                    await HttpDownload.CopyToAsync(http, target, output, System.TimeSpan.FromSeconds(90), MaxBytes);
-
-                using (var check = File.OpenRead(temp))
-                {
-                    var magic = new byte[5];
-                    if (check.Read(magic, 0, magic.Length) != magic.Length ||
-                        System.Text.Encoding.ASCII.GetString(magic) != "%PDF-")
-                        throw new BrowserOpenException(BrowserOpenFailure.NotPdf);
-                }
-                App.RememberSuggestedName(temp, BrowserFileName(target));
-                ActiveViewer.OpenInNewTabExt(temp);
-            }
-            catch (System.Exception ex)
-            {
-                try { File.Delete(temp); } catch { }
-                if (ex is BrowserRedirectRefusedException) return;   // the user said no, as to the first host
-                BrowserOpenFailure failure = ex switch
-                {
-                    BrowserOpenException known => known.Failure,
-                    HttpDownloadSizeException => BrowserOpenFailure.TooLarge,
-                    System.OperationCanceledException => BrowserOpenFailure.TimedOut,
-                    HttpRequestException => BrowserOpenFailure.DownloadFailed,
-                    IOException => BrowserOpenFailure.FileError,
-                    _ => BrowserOpenFailure.Unusable,
-                };
-                ShowBrowserOpenFailure(failure);
-            }
+            // Do not resolve DNS, create temporary downloads, or contact the source host.
+            KillerDialog.Show(this, Loc("Str_Offline_RemotePdf"), "PDF Office",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return Task.CompletedTask;
         }
 
         private void ShowBrowserOpenFailure(BrowserOpenFailure failure)

@@ -164,17 +164,8 @@ namespace KillerPDF.Controls
                 return;
             }
 
-            if (!ConfirmOpenLink(url)) return;
-
-            try
-            {
-                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Open link failed: {ex}");
-                SetStatus(Loc("Str_LinkOpenFailed"));
-            }
+            // Internal page destinations still work; external URI targets never reach the shell.
+            SetStatus(Loc("Str_Offline_ExternalLink"));
         }
 
         // Builds the right-click actions for a link onto `menu`: Open Link (via the safe FollowLinkTarget

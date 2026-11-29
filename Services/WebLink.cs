@@ -1,14 +1,12 @@
-using System.Diagnostics;
-
 namespace KillerPDF.Services
 {
-    /// <summary>Hands a URL to the default browser.</summary>
+    /// <summary>External browser launches are deliberately disabled in this offline fork.</summary>
     internal static class WebLink
     {
         internal static void Open(string url)
         {
-            try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
-            catch { /* no browser available */ }
+            // Do not pass a URL or document-derived data to any external process.
+            // No shell execution, browser launch or network request.
         }
     }
 }

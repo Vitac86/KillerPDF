@@ -25,8 +25,17 @@ namespace KillerPDF.Services.Signing
             var signer = new CmsSigner(cert)
             {
                 DigestAlgorithm = Sha256,
-                IncludeOption = X509IncludeOption.WholeChain,
+                IncludeOption = X509IncludeOption.EndCertOnly,
             };
+
+            // Supply the locally available chain explicitly; do not let CMS build an online chain.
+            using var chain = new X509Chain();
+            chain.ChainPolicy.DisableCertificateDownloads = true;
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.Build(cert);
+            foreach (X509ChainElement element in chain.ChainElements)
+                if (!element.Certificate.RawData.AsSpan().SequenceEqual(cert.RawData))
+                    signer.Certificates.Add(element.Certificate);
 
             // RFC 5035 defaults ESSCertIDv2 to SHA-256 and binds the certificate as a signed attribute.
             var binding = new AsnWriter(AsnEncodingRules.DER);

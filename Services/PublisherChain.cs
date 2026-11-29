@@ -32,7 +32,8 @@ namespace KillerPDF.Services
             using var signer = new X509Certificate2(source);
 #pragma warning restore SYSLIB0057
             using var chain = new X509Chain();
-            chain.ChainPolicy.RevocationMode = X509RevocationMode.Online;
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.Offline;
+            chain.ChainPolicy.DisableCertificateDownloads = true;
             chain.ChainPolicy.RevocationFlag = X509RevocationFlag.ExcludeRoot;
             chain.ChainPolicy.UrlRetrievalTimeout = TimeSpan.FromSeconds(15);
             chain.Build(signer);

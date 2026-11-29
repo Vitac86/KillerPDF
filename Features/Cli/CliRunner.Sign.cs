@@ -77,15 +77,8 @@ namespace KillerPDF.Features
             string? timestampServer = null;
             if (options.ContainsKey("--timestamp") || options.ContainsKey("--timestamp-server"))
             {
-                string server = options.TryGetValue("--timestamp-server", out string? named) && named.Trim().Length > 0
-                    ? named.Trim() : DefaultSignTimestampServer;
-                if (!Uri.TryCreate(server, UriKind.Absolute, out Uri? serverUri)
-                    || (serverUri.Scheme != Uri.UriSchemeHttp && serverUri.Scheme != Uri.UriSchemeHttps))
-                {
-                    con.WriteLine("--timestamp-server must be an http or https address.");
-                    return 2;
-                }
-                timestampServer = server;
+                con.WriteLine("Remote timestamp authorities are disabled in PDF Office.");
+                return 2;
             }
 
             options.TryGetValue("--reason", out string? reason);

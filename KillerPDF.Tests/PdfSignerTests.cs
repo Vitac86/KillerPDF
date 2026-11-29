@@ -14,6 +14,21 @@ namespace KillerPDF.Tests;
 
 public sealed class PdfSignerTests
 {
+    [Fact]
+    public void RemoteTimestampIsRefusedBeforeReadingOrWritingTheDocument()
+    {
+        using RSA key = RSA.Create(2048);
+        using X509Certificate2 cert = new CertificateRequest("CN=Offline TSA test", key,
+            HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1)
+            .CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1), DateTimeOffset.UtcNow.AddDays(1));
+        string input = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".pdf");
+        string output = input + ".signed.pdf";
+        var error = Assert.Throws<InvalidOperationException>(() => new PdfSigner().Sign(input, output, cert,
+            new PdfSigner.SignInfo("", "", "", TimestampServer: "https://example.invalid/tsa")));
+        Assert.Contains("disabled", error.Message);
+        Assert.False(File.Exists(output));
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, false)]

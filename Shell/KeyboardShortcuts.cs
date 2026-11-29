@@ -1026,8 +1026,7 @@ namespace KillerPDF.Shell
         // Opens the online help / how-to page in the user's default browser.
         private void OnlineHelp_Click(object sender, RoutedEventArgs e)
         {
-            try { Process.Start(new ProcessStartInfo("https://killerpdf.net/help.html#shortcuts") { UseShellExecute = true }); }
-            catch { }
+            KillerPDF.Services.WebLink.Open("https://killerpdf.net/help.html#shortcuts");
         }
     }
 }

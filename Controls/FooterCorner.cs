@@ -91,8 +91,7 @@ namespace KillerFamily.Controls
         // No registered handler or a failed shell launch must not take the window down.
         private static void Open(object sender, RequestNavigateEventArgs e)
         {
-            try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); }
-            catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+            KillerPDF.Services.WebLink.Open(e.Uri.AbsoluteUri);
             e.Handled = true;
         }
     }
