@@ -1,0 +1,54 @@
+name: PDF Office Windows candidate
+
+on:
+  push:
+    branches:
+      - pdf-office/offline-rebrand
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Prepare pinned offline OCR data
+        shell: powershell
+        run: .\build\prepare-offline-ocr.ps1
+      - name: Build portable candidate (unsigned)
+        shell: powershell
+        run: .\build\build-portable.ps1 -Configuration Release -PackageKind Portable
+      - name: Record build inputs and checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path candidate -Force | Out-Null
+          Copy-Item 'bin/Release/net10.0-windows/publish/KillerPDF-Portable.exe' 'candidate/PDF-Office-Portable.exe'
+          Copy-Item LICENSE candidate/LICENSE
+          Copy-Item Resources/OcrModels/LICENSE candidate/OCR-LICENSE
+          Copy-Item Resources/OcrModels/SHA256SUMS.txt candidate/OCR-SHA256SUMS.txt
+          git archive --format=zip --output=candidate/PDF-Office-source.zip HEAD
+          git rev-parse HEAD | Set-Content candidate/SOURCE-COMMIT.txt
+          dotnet --info | Out-File candidate/DOTNET-INFO.txt
+          dotnet list KillerPDF.csproj package --include-transitive | Out-File candidate/DEPENDENCIES.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency inventory failed' }
+          Get-ChildItem candidate -File | Sort-Object Name | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+          } | Set-Content candidate/SHA256SUMS.txt
+      - name: Upload development candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-Office-Portable-candidate
+          path: candidate/
+          if-no-files-found: error
+      - name: Engine tests
+        run: dotnet test engine/KillerPdf.Engine.Tests/KillerPdf.Engine.Tests.csproj -c Release
+      - name: App tests
+        run: dotnet test KillerPDF.Tests/KillerPDF.Tests.csproj -c Release
