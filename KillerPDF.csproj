@@ -17,6 +17,8 @@
 
     <AssemblyVersion>1.9.8.0</AssemblyVersion>
     <Authors>Steve the Killer</Authors>
+    <Product>PDF Office</Product>
+    <AssemblyTitle>PDF Office</AssemblyTitle>
     <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
     <FileVersion>1.9.8.0</FileVersion>
     <!-- Shown in the About card beside the version so a user can tell how old their build.

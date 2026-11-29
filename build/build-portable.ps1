@@ -173,7 +173,7 @@ try {
 finally { $zipStream.Dispose() }
 
 Write-Host "==> Building the public portable launcher..." -ForegroundColor Cyan
-$launcherTitle = if ($isInstaller) { 'KillerPDF Installer' } else { 'KillerPDF' }
+$launcherTitle = if ($isInstaller) { 'PDF Office Installer' } else { 'PDF Office' }
 & dotnet publish $launcherProject -c $Configuration `
     -p:LauncherAssemblyName=KillerPDF `
     -p:AssemblyTitle="$launcherTitle" `

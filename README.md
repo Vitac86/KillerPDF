@@ -1,3 +1,9 @@
+# PDF Office (development fork)
+
+PDF Office is a modified GPL-3.0 fork of [KillerPDF](https://github.com/SteveTheKiller/KillerPDF) by Steve the Killer. This branch introduces a neutral red PDF icon and disables in-app network update checks and downloads. Original engine, copyright and third-party notices are retained. The build is not yet validated; it must not be described as fully offline or production-ready until the remaining network paths and dependencies have been audited.
+
+See [fork roadmap](docs/PDF-OFFICE.md) below. The following is the original upstream documentation.
+
 <p align="center">
   <a href="https://killerpdf.net"><img src="docs/wordmark.png" height="180" alt="KillerPDF wordmark: a free, open-source PDF editor for Windows"></a>
 </p>
