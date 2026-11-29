@@ -66,6 +66,10 @@ public static class PdfOnnxOcrRuntime
             throw new FileNotFoundException("The ONNX model file was not found.", modelPath);
         if (file.Length == 0 || file.Length > MaximumModelBytes)
             throw new InvalidDataException("The ONNX model file is empty or larger than 2 GB.");
+        // Set before the native runtime is initialized, then disable platform telemetry explicitly.
+        // Do not proceed with model inference if the runtime refuses the privacy setting.
+        Environment.SetEnvironmentVariable("ORT_DISABLE_TELEMETRY", "1");
+        OrtEnv.Instance().DisableTelemetryEvents();
         var sessionOptions = new SessionOptions
         {
             IntraOpNumThreads = options.IntraOperatorThreads,

@@ -77,6 +77,8 @@ namespace KillerPDF
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            // Must precede any ONNX Runtime initialization, including command-line OCR.
+            Environment.SetEnvironmentVariable("ORT_DISABLE_TELEMETRY", "1");
             // #513: read first, while the Shift of a Shift+Enter in Explorer may still be down.
             StartedWithShift = Services.ShiftLaunch.ShiftHeld();
             // The elevated machine-update helper (Services/TrustedUpdate.cs) runs headless and exits.
@@ -285,17 +287,7 @@ namespace KillerPDF
             StartPipeServer();
             StartupTrace.Mark("Single-instance initialization complete");
 
-            // Refresh the browser-extension handoff only after this process is known to be the
-            // primary instance. A portable launch that merely forwards and exits must not take
-            // the protocol handler from the installed copy (#267).
-            Services.ProtocolRegistrar.RemoveStaleRegistration(Registry.CurrentUser);
-            string registrationPath = GetPortableLauncherPath()
-                ?? Process.GetCurrentProcess().MainModule?.FileName
-                ?? Environment.ProcessPath
-                ?? throw new InvalidOperationException("The current executable path is unavailable.");
-            if (Services.ProtocolRegistrar.ShouldRefreshPerUser(
-                    Registry.CurrentUser, Registry.LocalMachine, registrationPath))
-                Services.ProtocolRegistrar.Register(Registry.CurrentUser, registrationPath);
+            // Offline fork must not register or replace the upstream URL protocol handler.
             StartupTrace.Mark("Protocol registration refresh complete");
 
             ShutdownMode = ShutdownMode.OnLastWindowClose;
@@ -375,7 +367,7 @@ namespace KillerPDF
         // ============================================================
 
         private static readonly Lazy<SingleInstanceChannel> InstanceChannel = new(() => new(
-            "KillerPDF", WindowsIdentity.GetCurrent().User!.Value,
+            "PDFOffice", WindowsIdentity.GetCurrent().User!.Value,
             Process.GetCurrentProcess().SessionId));
         private static string MutexName => InstanceChannel.Value.MutexName;
         private const string UninstallCloseCommand = "::KILLERPDF_CLOSE_FOR_UNINSTALL::";
@@ -973,35 +965,8 @@ namespace KillerPDF
                 catch { }
             };
             leftBtns.Children.Add(logsBtn);
-            var githubBtn = MakeCrashButton(CrashText("Str_Crash_Report", "Report on GitHub"), 128);
-            githubBtn.Margin = new Thickness(0, 0, 8, 6);
-            githubBtn.Click += (_, _) =>
-            {
-                try
-                {
-                    // The issue is public, so paths in the message and stack lose their folders.
-                    string message = Services.CrashTextScrub.Paths(ex.Message);
-                    string fullStack = Services.CrashTextScrub.Paths(ex.StackTrace);
-                    var msgLen = Math.Min(80, message.Length);
-                    var title  = Uri.EscapeDataString(
-                        $"Crash: {ex.GetType().Name}: {message[..msgLen]}");
-                    var stack  = fullStack.Length > 800
-                        ? fullStack[..800] + "\n... (truncated)"
-                        : fullStack.Length > 0 ? fullStack : "(no stack trace)";
-                    var body = Uri.EscapeDataString(
-                        $"**Version:** {AppVersion.Display}\n" +
-                        $"**OS:** {Environment.OSVersion}\n" +
-                        $"**Exception:** `{ex.GetType().FullName}`\n" +
-                        $"**Message:** {message}\n\n" +
-                        $"```\n{stack}\n```\n\n" +
-                        "_The crash log is in KillerPDF's log folder._");
-                    Process.Start(new ProcessStartInfo(
-                        $"https://github.com/SteveTheKiller/KillerPDF/issues/new?title={title}&body={body}")
-                        { UseShellExecute = true });
-                }
-                catch { }
-            };
-            leftBtns.Children.Add(githubBtn);
+            // No public crash-report URL: exception text can contain sensitive document data.
+            // The local Logs button above remains available for manual review.
             btnPanel.Children.Add(leftBtns);
             var rightBtns = new StackPanel
             {
@@ -1456,7 +1421,7 @@ namespace KillerPDF
         /// </summary>
         private static readonly string UserTempDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "KillerPDF", "Temp");
+            "PDFOffice", "Temp");
         private static readonly Lazy<ProcessTempFiles> SessionTempFiles = new(() => new(
             AppDataPaths.StartupSmokeRoot is { } isolatedRoot ? Path.Combine(isolatedRoot, "Temp")
                 : IsStartupSmoke ? Path.Combine(SmokeDataRoot, "Temp") : UserTempDir));
@@ -1499,7 +1464,7 @@ namespace KillerPDF
                 return Services.AppDataPaths.GetPortableSetting(name);
             try
             {
-                using var key = Registry.CurrentUser.OpenSubKey(@"Software\KillerPDF\Settings");
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\PDFOffice\Settings");
                 return key?.GetValue(name) as string;
             }
             catch { return null; }
@@ -1515,7 +1480,7 @@ namespace KillerPDF
             }
             try
             {
-                using var key = Registry.CurrentUser.CreateSubKey(@"Software\KillerPDF\Settings");
+                using var key = Registry.CurrentUser.CreateSubKey(@"Software\PDFOffice\Settings");
                 key.SetValue(name, value);
             }
             catch { /* best-effort */ }
@@ -1531,7 +1496,7 @@ namespace KillerPDF
             }
             try
             {
-                using var key = Registry.CurrentUser.OpenSubKey(@"Software\KillerPDF\Settings", writable: true);
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\PDFOffice\Settings", writable: true);
                 key?.DeleteValue(name, throwOnMissingValue: false);
             }
             catch { /* best-effort */ }
@@ -1551,7 +1516,7 @@ namespace KillerPDF
             if (Services.AppDataPaths.PortableRoot is not null)
                 TryDeleteDir(Services.AppDataPaths.UserRoot);
             else
-                try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\KillerPDF\Settings", throwOnMissingSubKey: false); } catch { }
+                try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\PDFOffice\Settings", throwOnMissingSubKey: false); } catch { }
             // #502: the stored session lives beside the settings, outside the registry.
             _sessionSaveTimer?.Stop();
             ForgetClosedSessionWindows();

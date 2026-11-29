@@ -22,7 +22,7 @@ namespace KillerPDF
 
         internal static string LogDir { get; } = App.IsStartupSmoke ? Path.Combine(App.SmokeDataRoot, "Logs") : Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "KillerPDF", "Logs");
+            "PDFOffice", "Logs");
 
         /// <summary>Path of the log file written by the most recent Capture() call.</summary>
         internal static string? LastLogPath { get; private set; }

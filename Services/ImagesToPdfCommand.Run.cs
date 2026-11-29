@@ -23,7 +23,7 @@ internal static partial class ImagesToPdfCommand
         IReadOnlyList<string>? batch;
         try
         {
-            var channel = new SingleInstanceChannel("KillerPDF.ImagesToPdf", WindowsIdentity.GetCurrent().User!.Value,
+            var channel = new SingleInstanceChannel("PDFOffice.ImagesToPdf", WindowsIdentity.GetCurrent().User!.Value,
                 System.Diagnostics.Process.GetCurrentProcess().SessionId);
             batch = new ImageLaunchCollector(channel, Quiet, Limit).Collect(files);
         }

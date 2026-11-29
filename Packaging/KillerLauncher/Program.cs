@@ -28,7 +28,7 @@ namespace KillerLauncher
         private static readonly string MachineInstallDirectory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), ProductName);
         private static readonly string PortableRoot = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), ProductName, "Portable");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PDFOffice", "Portable");
 
         [STAThread]
         private static int Main(string[] args)
