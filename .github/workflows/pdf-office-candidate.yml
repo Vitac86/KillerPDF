@@ -9,8 +9,13 @@ on:
 permissions:
   contents: read
 
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  ORT_DISABLE_TELEMETRY: '1'
+
 jobs:
   portable:
+    if: github.repository == 'Vitac86/KillerPDF'
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
@@ -35,20 +40,37 @@ jobs:
           Copy-Item Resources/OcrModels/LICENSE candidate/OCR-LICENSE
           Copy-Item Resources/OcrModels/SHA256SUMS.txt candidate/OCR-SHA256SUMS.txt
           git archive --format=zip --output=candidate/PDF-Office-source.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
+          $source = [IO.Compression.ZipFile]::Open((Join-Path $PWD 'candidate/PDF-Office-source.zip'), [IO.Compression.ZipArchiveMode]::Update)
+          try {
+            foreach ($file in Get-ChildItem Resources/OcrModels -File) {
+              [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($source, $file.FullName, "Resources/OcrModels/$($file.Name)") | Out-Null
+            }
+          } finally { $source.Dispose() }
+          $fixed = Join-Path $env:RUNNER_TEMP 'PDF-Office-fixed'
+          Copy-Item 'bin/Release/net10.0-windows/portable-package/payload' $fixed -Recurse
+          Copy-Item build/Protect-PdfOffice.ps1 $fixed
+          Copy-Item Resources/OcrModels/LICENSE (Join-Path $fixed 'OCR-LICENSE')
+          [IO.Compression.ZipFile]::CreateFromDirectory($fixed, (Join-Path $PWD 'candidate/PDF-Office-FixedPath.zip'))
           git rev-parse HEAD | Set-Content candidate/SOURCE-COMMIT.txt
           dotnet --info | Out-File candidate/DOTNET-INFO.txt
           dotnet list KillerPDF.csproj package --include-transitive | Out-File candidate/DEPENDENCIES.txt
           if ($LASTEXITCODE -ne 0) { throw 'Dependency inventory failed' }
+          dotnet list KillerPDF.csproj package --vulnerable --include-transitive | Out-File candidate/VULNERABILITIES.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Vulnerability inventory failed' }
           Get-ChildItem candidate -File | Sort-Object Name | ForEach-Object {
             "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
           } | Set-Content candidate/SHA256SUMS.txt
+      - name: Engine tests
+        run: dotnet test engine/KillerPdf.Engine.Tests/KillerPdf.Engine.Tests.csproj -c Release
+      - name: App tests
+        run: dotnet test KillerPDF.Tests/KillerPDF.Tests.csproj -c Release
+      - name: GUI startup smoke (fixed payload)
+        shell: powershell
+        run: .\build\Test-GuiStartup.ps1 -ExePath 'bin\Release\net10.0-windows\portable-package\payload\KillerPDF.App.exe' -EvidenceDirectory "$env:RUNNER_TEMP\pdf-office-smoke"
       - name: Upload development candidate
         uses: actions/upload-artifact@v4
         with:
           name: PDF-Office-Portable-candidate
           path: candidate/
           if-no-files-found: error
-      - name: Engine tests
-        run: dotnet test engine/KillerPdf.Engine.Tests/KillerPdf.Engine.Tests.csproj -c Release
-      - name: App tests
-        run: dotnet test KillerPDF.Tests/KillerPDF.Tests.csproj -c Release

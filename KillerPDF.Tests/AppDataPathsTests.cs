@@ -29,7 +29,7 @@ public sealed class AppDataPathsTests
             Assert.Equal(Path.Combine(isolated, "signatures.json"), AppDataPaths.SignaturesFile);
             AppDataPaths.SetPortableSetting("Locale", "en-US");
             Assert.True(File.Exists(Path.Combine(isolated, "settings.json")));
-            Assert.False(Directory.Exists(Path.Combine(root, "KillerPDF-Data")));
+            Assert.False(Directory.Exists(Path.Combine(root, "PDFOffice-Data")));
         }
         finally
         {
@@ -50,7 +50,7 @@ public sealed class AppDataPathsTests
             Directory.CreateDirectory(root);
             File.WriteAllBytes(launcher, []);
             Environment.SetEnvironmentVariable("KILLERPDF_LAUNCHER_PATH", launcher);
-            string dataRoot = Path.Combine(root, "KillerPDF-Data");
+            string dataRoot = Path.Combine(root, "PDFOffice-Data");
             Directory.CreateDirectory(dataRoot);
             string settingsFile = Path.Combine(dataRoot, "settings.json");
             // A half-written or locked file reads as garbage; the other settings in it must survive.
@@ -82,7 +82,7 @@ public sealed class AppDataPathsTests
             Directory.CreateDirectory(root);
             File.WriteAllBytes(launcher, []);
             Environment.SetEnvironmentVariable("KILLERPDF_LAUNCHER_PATH", launcher);
-            string dataRoot = Path.Combine(root, "KillerPDF-Data");
+            string dataRoot = Path.Combine(root, "PDFOffice-Data");
             Directory.CreateDirectory(dataRoot);
             string settingsFile = Path.Combine(dataRoot, "settings.json");
 
@@ -117,7 +117,7 @@ public sealed class AppDataPathsTests
 
             AppDataPaths.SetPortableSetting("Locale", "ja-JP");
 
-            string dataRoot = Path.Combine(root, "KillerPDF-Data");
+            string dataRoot = Path.Combine(root, "PDFOffice-Data");
             Assert.Equal(dataRoot, AppDataPaths.PortableRoot);
             Assert.Equal("ja-JP", AppDataPaths.GetPortableSetting("Locale"));
             Dictionary<string, string>? settings = JsonSerializer.Deserialize<Dictionary<string, string>>(

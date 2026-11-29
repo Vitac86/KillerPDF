@@ -22,3 +22,5 @@ Base: KillerPDF 1.9.8, GPL-3.0. Preserve original copyright, LICENSE, notices an
 - Windows CI, dependency inventory, portable artifact plus matching source archive and SHA256. No upstream secrets, signing identity or automatic upstream releases.
 
 Not a security certification. No runtime network traffic or Windows tests have been observed yet.
+
+See [privacy validation and fixed-path package instructions](PRIVACY-VALIDATION.md) for the candidate's security gates and firewall limitations.

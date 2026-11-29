@@ -14,6 +14,14 @@ namespace KillerPDF.Tests;
 public sealed class UpdateDownloadTests
 {
     [Fact]
+    public async Task ForkRejectsNetworkUpdatesAtServiceBoundary()
+    {
+        Assert.False(AppInfo.NetworkUpdatesEnabled);
+        Assert.Null(await UpdateService.CheckAsync(new Version(0, 0, 1)));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => UpdateService.DownloadAsync("v99.0.0"));
+    }
+
+    [Fact]
     public void NotesThatQuoteTheDraftFlagDoNotHideTheRelease()
     {
         string json = System.Text.Json.JsonSerializer.Serialize(new
