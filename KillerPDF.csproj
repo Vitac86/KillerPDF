@@ -173,6 +173,14 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <!-- PDF Office: build-time language models, extracted locally by OcrNativeBootstrap. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\OcrModels\*.traineddata">
+      <LogicalName>KillerPDF.OcrTessData.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OcrModels\LICENSE" Condition="Exists('Resources\OcrModels\LICENSE')" LogicalName="PdfOffice.OcrModels.LICENSE" />
+  </ItemGroup>
+
   <!-- GPL3 source bundle: produces <AppName>-<Version>-src.zip in the publish folder every time you Publish. -->
   <Target Name="BundleSource" AfterTargets="Publish" Condition="'$(KillerPayloadBuild)' != 'true'">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)build\bundle-source.ps1&quot; -ProjectDir &quot;$(ProjectDir.TrimEnd('\'))&quot; -Version &quot;$(Version)&quot; -AppName &quot;$(AssemblyName)&quot; -PublishDir &quot;$(PublishDir.TrimEnd('\'))&quot;" IgnoreExitCode="true" />

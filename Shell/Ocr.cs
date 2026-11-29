@@ -259,175 +259,82 @@ namespace KillerPDF.Shell
             return root;
         }
 
-        // Downloads a single language's traineddata (standard or HQ, per the toggle) and selects it.
+        // Imports a local language model and selects it.
         // True when the language is installed and selected, so the open list can check its row.
-        private async Task<bool> DownloadOcrLanguage(string code, string name)
+        private Task<bool> DownloadOcrLanguage(string code, string name)
         {
-            var ct = BeginCancellableOp(Loc("Str_Op_LangDownload"));
-            var busy = ShowBusyOverlay(string.Format(Loc("Str_Busy_LangData"), name));
-            string tessDir = OcrNativeBootstrap.EnsureLanguageData();
-            string dest = Path.Combine(tessDir, code + ".traineddata");
+            if (!ImportLocalOcrModel(code, name, this)) return Task.FromResult(false);
+            var sel = GetSelectedOcrLanguages();
+            if (!sel.Contains(code)) { sel.Add(code); SetSelectedOcrLanguages(sel); }
+            SetStatus(string.Format(Loc("Str_St_LangInstalled"), name, string.Join("+", GetSelectedOcrLanguages())));
+            return Task.FromResult(true);
+        }
+
+        // User chooses a trusted local traineddata file. No HTTP client is used.
+        private bool ImportLocalOcrModel(string code, string name, Window owner)
+        {
+            if (!OcrLanguages.OcrLanguageCatalog.Any(entry => entry.Code == code)) return false;
+            var picker = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = $"PDF Office: {name} — select local {code}.traineddata",
+                Filter = "Tesseract traineddata (*.traineddata)|*.traineddata",
+                FileName = code + ".traineddata",
+                CheckFileExists = true,
+                Multiselect = false
+            };
+            if (picker.ShowDialog(owner) != true) return false;
             try
             {
-                using var http = OcrLanguages.MakeDownloadClient();
-                await OcrLanguages.DownloadTrainedDataAsync(http, OcrLanguages.LanguageDataUrl(code, OcrHighQuality), dest,
-                    string.Format(Loc("Str_Busy_Downloading"), name), Loc("Str_Busy_CancelHint"),
-                    msg => SetBusyMessage(busy, msg), ct);
-                OcrLanguages.MarkLanguageHq(code, OcrHighQuality);
-
-                var sel = GetSelectedOcrLanguages();
-                if (!sel.Contains(code)) { sel.Add(code); SetSelectedOcrLanguages(sel); }
-                HideBusyOverlay(busy);
-                SetStatus(string.Format(Loc("Str_St_LangInstalled"), name, string.Join("+", GetSelectedOcrLanguages())));
+                if (!string.Equals(Path.GetFileName(picker.FileName), code + ".traineddata", StringComparison.OrdinalIgnoreCase))
+                    throw new IOException($"Expected {code}.traineddata.");
+                var info = new FileInfo(picker.FileName);
+                if (info.Length <= 0 || info.Length > 64L * 1024 * 1024)
+                    throw new IOException("Invalid traineddata size.");
+                var dest = Path.Combine(OcrNativeBootstrap.EnsureLanguageData(), code + ".traineddata");
+                if (string.Equals(Path.GetFullPath(picker.FileName), Path.GetFullPath(dest), StringComparison.OrdinalIgnoreCase))
+                    return true;
+                var temporary = dest + "." + Guid.NewGuid().ToString("N") + ".part";
+                try
+                {
+                    File.Copy(picker.FileName, temporary, false);
+                    File.Move(temporary, dest, overwrite: true);
+                }
+                finally { OcrLanguages.TryDeleteFile(temporary); }
+                // The file's quality tier is not known solely from its name.
+                OcrLanguages.MarkLanguageHq(code, false);
                 return true;
             }
-            catch (OperationCanceledException)
-            {
-                HideBusyOverlay(busy);
-                OcrLanguages.TryDeleteFile(dest + ".part");
-                if (ct.IsCancellationRequested) SetStatus(string.Format(Loc("Str_St_LangCanceled"), name));
-                else KillerDialog.Show(this, string.Format(Loc("Str_Dlg_DownloadTimeout"), name),
-                    "KillerPDF", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
             catch (Exception ex)
             {
-                HideBusyOverlay(busy);
-                OcrLanguages.TryDeleteFile(dest + ".part");
-                KillerDialog.Show(this, string.Format(Loc("Str_Err_LangDataFailed"), name) + "\n" + ex.Message, "KillerPDF",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                KillerDialog.Show(owner, ex.Message, "PDF Office", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
             }
-            finally
-            {
-                EndCancellableOp(ct);
-            }
-            return false;
         }
 
-        // Re-downloads every currently-selected language in high quality (tessdata_best), replacing the
-        // standard copies. Triggered when the user enables "Use High Quality Models". Cancellable; a single
-        // language's failure is reported but doesn't abort the rest, and a failed file never replaces a
-        // working one (temp+move).
-        private async void RedownloadSelectedHighQuality()
+        // Replace existing models with user-selected local files.
+        private void RedownloadSelectedHighQuality()
         {
-            // Only UPGRADE languages that are actually installed and not already HQ. A language the user has
-            // selected but hasn't downloaded yet (e.g. the default English right after clearing data) must NOT
-            // be auto-downloaded here - that would surprise the user with no prompt. It is fetched on the first
-            // OCR instead, via EnsureOcrModelsReadyAsync, which shows the heads-up dialog and honors this HQ pref.
-            var hq = OcrLanguages.GetHqLanguages();
-            var toDownload = new List<string>();
-            foreach (var c in GetSelectedOcrLanguages())
-                if (OcrLanguages.IsTesseractLanguageInstalled(c) && !hq.Contains(c)) toDownload.Add(c);
-
-            if (toDownload.Count == 0)
-            {
-                bool anyInstalled = false;
-                foreach (var c in GetSelectedOcrLanguages()) if (OcrLanguages.IsTesseractLanguageInstalled(c)) { anyInstalled = true; break; }
-                SetStatus(anyInstalled
-                    ? Loc("Str_St_HqAlready")
-                    : Loc("Str_St_HqNextTime"));
-                return;
-            }
-
-            var ct = BeginCancellableOp(Loc("Str_Op_LangDownload"));
-            var busy = ShowBusyOverlay(Loc("Str_Busy_HqModels"));
-            string tessDir = OcrNativeBootstrap.EnsureLanguageData();
-            var failed = new List<string>();
-            try
-            {
-                using var http = OcrLanguages.MakeDownloadClient();
-                int i = 0;
-                foreach (var code in toDownload)
-                {
-                    if (ct.IsCancellationRequested) break;
-                    i++;
-                    string name = OcrLanguages.NameForCode(code);
-                    string dest = Path.Combine(tessDir, code + ".traineddata");
-                    string url = OcrLanguages.LanguageDataUrl(code, highQuality: true);
-                    try
-                    {
-                        await OcrLanguages.DownloadTrainedDataAsync(http, url, dest,
-                            string.Format(Loc("Str_Busy_DownloadingHq"), name, i, toDownload.Count), Loc("Str_Busy_CancelHint"),
-                            msg => SetBusyMessage(busy, msg), ct);
-                        OcrLanguages.MarkLanguageHq(code, true);
-                    }
-                    catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
-                    catch { failed.Add(name); OcrLanguages.TryDeleteFile(dest + ".part"); }
-                }
-                HideBusyOverlay(busy);
-                if (ct.IsCancellationRequested) SetStatus(Loc("Str_St_HqDownloadCanceled"));
-                else if (failed.Count > 0) SetStatus(string.Format(Loc("Str_St_HqFailed"), string.Join(", ", failed)));
-                else SetStatus(string.Format(Loc("Str_St_HqInstalled"), string.Join("+", toDownload)));
-            }
-            catch (Exception ex)
-            {
-                HideBusyOverlay(busy);
-                KillerDialog.Show(this, Loc("Str_Err_HqDownloadFailed") + "\n" + ex.Message, "KillerPDF",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            finally
-            {
-                EndCancellableOp(ct);
-            }
+            // The user may select replacement tessdata_best files explicitly, never download them.
+            foreach (string code in GetSelectedOcrLanguages())
+                if (!ImportLocalOcrModel(code, OcrLanguages.NameForCode(code), this)) break;
         }
 
-        // Ensures the language models OCR is about to use are present on disk. Nothing is bundled, so on the
-        // first OCR (or after the user adds a new language) the model is downloaded here, behind a heads-up
-        // dialog. Returns true only when every required model is installed and OCR may proceed.
-        private async Task<bool> EnsureOcrModelsReadyAsync(Window? owner = null, CancellationToken cancellationToken = default)
+        // Extract bundled models and prompt for local files if other selected languages are missing.
+        private Task<bool> EnsureOcrModelsReadyAsync(Window? owner = null, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            // Desired languages from the persisted setting (default English), regardless of install state.
+            OcrNativeBootstrap.EnsureLanguageData();
             var desired = new List<string>(
                 (App.GetSetting("OcrLanguages") ?? "eng").Split(['+'], StringSplitOptions.RemoveEmptyEntries));
             if (desired.Count == 0) desired.Add("eng");
-
             var missing = OcrLanguages.MissingLanguagesForOcr(desired).ToList();
-            if (missing.Count == 0) return true;
-
-            string names = string.Join(", ", missing.ConvertAll(OcrLanguages.NameForCode));
-            var choice = KillerDialog.Show(owner ?? this,
-                string.Format(Loc("Str_Dlg_LangDownloadAsk"), names),
-                "KillerPDF", MessageBoxButton.OKCancel, MessageBoxImage.Information);
-            if (choice != MessageBoxResult.OK) return false;
-
-            var ct = BeginCancellableOp(Loc("Str_Op_LangDownload"));
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, cancellationToken);
-            var busy = ShowBusyOverlay(Loc("Str_Busy_Model"));
-            try
+            foreach (string code in missing)
             {
-                string tessDir = OcrNativeBootstrap.EnsureLanguageData();
-                using var http = OcrLanguages.MakeDownloadClient();
-                for (int i = 0; i < missing.Count; i++)
-                {
-                    string code = missing[i];
-                    string name = OcrLanguages.NameForCode(code);
-                    string dest = Path.Combine(tessDir, code + ".traineddata");
-                    await OcrLanguages.DownloadTrainedDataAsync(http, OcrLanguages.LanguageDataUrl(code, OcrHighQuality), dest,
-                        missing.Count == 1 ? string.Format(Loc("Str_Busy_Downloading"), name)
-                                           : string.Format(Loc("Str_Busy_DownloadingMany"), name, i + 1, missing.Count),
-                        Loc("Str_Busy_CancelHint"),
-                        msg => SetBusyMessage(busy, msg), linked.Token);
-                    OcrLanguages.MarkLanguageHq(code, OcrHighQuality);
-                    if (linked.IsCancellationRequested) return false;
-                }
-                return OcrLanguages.MissingLanguagesForOcr(desired).Count == 0;
+                cancellationToken.ThrowIfCancellationRequested();
+                if (!ImportLocalOcrModel(code, OcrLanguages.NameForCode(code), owner ?? this))
+                    return Task.FromResult(false);
             }
-            catch (OperationCanceledException)
-            {
-                SetStatus(Loc("Str_St_LangDownloadCanceled"));
-                return false;
-            }
-            catch (Exception ex)
-            {
-                KillerDialog.Show(owner ?? this, Loc("Str_Err_ModelDownloadFailed") + "\n" + ex.Message,
-                    "KillerPDF", MessageBoxButton.OK, MessageBoxImage.Error);
-                return false;
-            }
-            finally
-            {
-                HideBusyOverlay(busy);
-                EndCancellableOp(ct);
-            }
+            return Task.FromResult(OcrLanguages.MissingLanguagesForOcr(desired).Count == 0);
         }
 
         // ============================================================

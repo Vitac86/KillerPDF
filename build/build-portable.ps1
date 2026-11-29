@@ -50,6 +50,11 @@ $fileVersion = if ($fileVersionNode) { [string]$fileVersionNode.InnerText } else
 if (-not $fileVersion) { throw 'KillerPDF.csproj has no FileVersion.' }
 
 if (-not $RepackOnly) {
+    foreach ($requiredModel in @('eng.traineddata', 'rus.traineddata', 'LICENSE')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $projectDir "Resources\OcrModels\$requiredModel"))) {
+            throw "Offline OCR model missing: $requiredModel. Run build\prepare-offline-ocr.ps1 before packaging."
+        }
+    }
     Write-Host "==> Building loose KillerPDF payload $version..." -ForegroundColor Cyan
     & dotnet publish $appProject -c $Configuration `
         -r win-x64 `

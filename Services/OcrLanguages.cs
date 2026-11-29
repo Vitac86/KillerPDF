@@ -19,13 +19,13 @@ namespace KillerPDF.Services
 
         // Engine and Tesseract models share the language-data folder. Either format can satisfy OCR.
         internal static bool IsLanguageInstalled(string code) =>
-            OcrModelFiles.IsLanguageInstalled(OcrNativeBootstrap.TessDataDir, code);
+            OcrModelFiles.IsLanguageInstalled(OcrNativeBootstrap.EnsureLanguageData(), code);
 
         internal static bool IsTesseractLanguageInstalled(string code) =>
-            OcrModelFiles.HasTesseractModel(OcrNativeBootstrap.TessDataDir, code);
+            OcrModelFiles.HasTesseractModel(OcrNativeBootstrap.EnsureLanguageData(), code);
 
         internal static IReadOnlyList<string> MissingLanguagesForOcr(IEnumerable<string> languages) =>
-            OcrModelFiles.MissingForCommonBackend(OcrNativeBootstrap.TessDataDir, languages);
+            OcrModelFiles.MissingForCommonBackend(OcrNativeBootstrap.EnsureLanguageData(), languages);
 
         // Download URL for a language's traineddata, honoring the caller's high-quality preference.
         // Standard tier uses tessdata_fast: the same integer LSTM model as the full "tessdata" repo but without
@@ -66,10 +66,7 @@ namespace KillerPDF.Services
 
         internal static System.Net.Http.HttpClient MakeDownloadClient()
         {
-            // Timeout covers connect + headers; the body is bounded by the cancellation token instead.
-            var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(100) };
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("KillerPDF-OCR");
-            return http;
+            throw new InvalidOperationException("OCR model downloads are disabled in PDF Office. Import a trusted local .traineddata file instead.");
         }
 
         // Streams one traineddata file to destFile, reporting MB progress through the callback and honoring

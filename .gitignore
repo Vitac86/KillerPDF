@@ -47,3 +47,6 @@ obj/
 
 # Results written by test.ps1.
 /test-results/
+
+# Downloaded build-time OCR models (pinned by prepare-offline-ocr.ps1)
+/Resources/OcrModels/
