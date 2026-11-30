@@ -2,7 +2,9 @@
 
 A minimally modified fork of KillerPDF 1.9.8 by Steve the Killer (GPL-3.0 application; MPL-2.0 engine). Neutral red PDF icon, primary display name, disabled in-app update checks, explicit ONNX Runtime telemetry opt-out, and a blank issue form rather than a URL containing crash details. Original editing, URL downloads, links, OCR downloads, electronic signatures, TSA and certificate verification are retained.
 
-This is an unsigned development installer. The upstream Windows installation identifiers, file associations and registry integration are retained: do not install alongside an original KillerPDF installation. Some setup strings still use the upstream name. The standard installer requires the Windows .NET 10 Desktop Runtime x64 if not already installed. No independent binary or network audit has been completed.
+This is an unsigned development installer. Primary product folders, settings, uninstall entry, IPC, ProgIDs, URL protocol and preview/Explorer COM identities have been separated. Internal executable filenames and legacy integration paths remain; do not install alongside the original until coexistence is validated. The fork uses pdfoffice:// for browser handoff; the original browser extension may still use killerpdf://. Some internal labels may still use the upstream name. The standard installer requires the Windows .NET 10 Desktop Runtime x64 if not already installed. No independent binary or network audit has been completed.
+
+The ordinary Light and Dark themes now use a neutral office palette and standard Windows UI fonts. Other original themes remain available. No change to PDF processing features.
 
 ## Build the standard installer
 

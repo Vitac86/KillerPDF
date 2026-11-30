@@ -13,7 +13,7 @@ namespace KillerLauncher
     /// </summary>
     internal static class TaskbarIdentity
     {
-        private const string AppName = "KillerPDF";
+        private const string AppName = "PDF Office";
         private const int WmDestroy = 0x0002;
 
         private static string? _label;

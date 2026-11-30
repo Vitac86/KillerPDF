@@ -15,7 +15,7 @@ internal sealed record ExplorerOpenRequest(IReadOnlyList<string> Paths, bool New
 internal static unsafe partial class ExplorerOpenServer
 {
     /// <summary>The class Explorer creates for KillerPDF's open verb, registered by FileAssociationRegistry.</summary>
-    internal static readonly Guid ClassId = new("CF1944D6-20B1-4AB0-B64C-C03F6AF2CD4C");
+    internal static readonly Guid ClassId = new("D5FE8C08-13A9-4323-9A5E-05E47BE26A50");
 
     internal static string ClassIdText => ClassId.ToString("B").ToUpperInvariant();
 
@@ -173,7 +173,7 @@ internal static unsafe class ShellItems
     }
 
     /// <summary>The folder the copies go under, one guid-named folder each; startup sweeps the old ones out.</summary>
-    internal static string CopyRoot => Path.Combine(Path.GetTempPath(), "KillerPDF-Explorer");
+    internal static string CopyRoot => Path.Combine(Path.GetTempPath(), "PDFOffice-Explorer");
 
     // An item with no path on disk, such as a PDF inside a zip folder, is copied out under its own name, the way
     // Explorer copies one out for a command-line verb.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KillerPDF installer text. Write \n for a line break inside a value. -->
+<!-- PDF Office installer text. Write \n for a line break inside a value. -->
 <locale name="ru-RU">
-  <string key="SetupTitle">Установка KillerPDF</string>
+  <string key="SetupTitle">Установка PDF Office</string>
   <string key="SetupLabel">Установка</string>
   <string key="Tagline">Бесплатный современный редактор PDF, созданный с нуля ради конфиденциальности и скорости.</string>
   <string key="CurrentAccount">Установить для моей учетной записи</string>
@@ -17,13 +17,13 @@
   <string key="Next">Далее</string>
   <string key="OK">OK</string>
   <string key="CannotContinue">Не удалось продолжить установку</string>
-  <string key="Welcome">Добро пожаловать в KillerPDF!</string>
+  <string key="Welcome">Добро пожаловать в PDF Office!</string>
   <string key="WelcomeCopy">Быстрое и конфиденциальное редактирование PDF всего в нескольких щелчках.\nПриступим к настройке.</string>
   <string key="OptionsHeading">Настройте под себя</string>
-  <string key="OptionsCopy">Выберите место установки KillerPDF и тех, кто сможет им пользоваться.</string>
+  <string key="OptionsCopy">Выберите место установки PDF Office и тех, кто сможет им пользоваться.</string>
   <string key="CompleteHeading">Все готово!</string>
   <string key="ReadyHeading">Все готово к установке!</string>
-  <string key="CompleteCopy">KillerPDF установлен и готов упростить работу с PDF.</string>
+  <string key="CompleteCopy">PDF Office установлен и готов к работе.</string>
   <string key="AllUsers">Все пользователи</string>
   <string key="CurrentUser">Текущий пользователь</string>
   <string key="WithShortcut">Ярлык на рабочем столе</string>
@@ -31,8 +31,8 @@
   <string key="WithPreview">Предпросмотр PDF</string>
   <string key="Launch">Запустить</string>
   <string key="Install">Установить</string>
-  <string key="AlreadyInstalledHeading">KillerPDF уже установлен</string>
-  <string key="UpgradeReadyHeading">KillerPDF готов к обновлению</string>
+  <string key="AlreadyInstalledHeading">PDF Office уже установлен</string>
+  <string key="UpgradeReadyHeading">PDF Office готов к обновлению</string>
   <string key="MaintenanceCopy">Установленная версия: {0}. Выберите действие.</string>
   <string key="Reinstall">Переустановить</string>
   <string key="Upgrade">Обновить</string>
@@ -41,24 +41,24 @@
   <string key="RuntimeRequired">Требуется .NET 10 Desktop Runtime</string>
   <string key="CheckOptions">Проверьте параметры установки</string>
   <string key="InstallRuntime">Установите .NET 10 Desktop Runtime, затем вернитесь к установке.</string>
-  <string key="Installing">Установка KillerPDF</string>
+  <string key="Installing">Установка PDF Office</string>
   <string key="InstallingCopy">Почти готово. Подготавливаем все необходимое...</string>
   <string key="SetupReturned">Программа установки вернула {0}.</string>
   <string key="InstallFailed">Ошибка установки</string>
   <string key="ShortcutSkipped">Ярлык на рабочем столе не создан</string>
-  <string key="ShortcutSkippedCopy">KillerPDF установлен и готов к работе. Windows не разрешила ярлык на рабочем столе; так бывает, когда контролируемый доступ к папкам защищает рабочий стол. Откройте KillerPDF из меню «Пуск».</string>
-  <string key="ChooseFolder">Выберите место установки KillerPDF</string>
-  <string key="PortablePackage">Это переносимый пакет. Для установки приложения используйте установщик KillerPDF.</string>
-  <string key="StartFailed">Не удалось запустить KillerPDF.\n\n{0}</string>
+  <string key="ShortcutSkippedCopy">PDF Office установлен и готов к работе. Windows не разрешила ярлык на рабочем столе; так бывает, когда контролируемый доступ к папкам защищает рабочий стол. Откройте PDF Office из меню «Пуск».</string>
+  <string key="ChooseFolder">Выберите место установки PDF Office</string>
+  <string key="PortablePackage">Это переносимый пакет. Для установки приложения используйте установщик PDF Office.</string>
+  <string key="StartFailed">Не удалось запустить PDF Office.\n\n{0}</string>
   <string key="ProcessFailed">Не удалось создать процесс приложения.</string>
-  <string key="SignatureInvalid">Установка отклонена, поскольку этот загруженный файл не имеет действительной цифровой подписи KillerPDF.</string>
-  <string key="AlreadyMachine">KillerPDF уже установлен для всех пользователей этого компьютера. Обновите эту установку или удалите ее перед установкой для отдельного пользователя. KillerPDF не создаст две установленные копии.</string>
+  <string key="SignatureInvalid">Установка отклонена, поскольку этот загруженный файл не имеет действительной цифровой подписи PDF Office.</string>
+  <string key="AlreadyMachine">PDF Office уже установлен для всех пользователей этого компьютера. Обновите эту установку или удалите ее перед установкой для отдельного пользователя. PDF Office не создаст две установленные копии.</string>
   <string key="InvalidDirectory">Недопустимая папка установки.</string>
   <string key="RegistrationFailed">Не удалось зарегистрировать интеграцию с Windows (код выхода {0}).</string>
-  <string key="StillRunning">KillerPDF все еще работает. Закройте его и снова выберите «Установить».</string>
-  <string key="StillOpen">KillerPDF все еще открыт. Завершите сохранение или закройте его окно, затем снова выберите «Установить».</string>
+  <string key="StillRunning">PDF Office все еще работает. Закройте его и снова выберите «Установить».</string>
+  <string key="StillOpen">PDF Office все еще открыт. Завершите сохранение или закройте его окно, затем снова выберите «Установить».</string>
   <string key="ChooseDirectory">Выберите папку установки.</string>
-  <string key="DriveRoot">KillerPDF нельзя установить непосредственно в корень диска.</string>
+  <string key="DriveRoot">PDF Office нельзя установить непосредственно в корень диска.</string>
   <string key="RequestedDirectoryInvalid">Запрошенная папка установки недопустима.</string>
   <string key="PayloadMissing">Отсутствуют файлы приложения.</string>
   <string key="ManifestMissing">Отсутствует манифест установочных файлов.</string>

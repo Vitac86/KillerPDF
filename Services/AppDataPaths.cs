@@ -10,7 +10,7 @@ internal static class AppDataPaths
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
     private static readonly string DefaultLocalRoot = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerPDF");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PDFOffice");
     internal static string? StartupSmokeRoot { get; set; }
     internal static string LocalRoot => StartupSmokeRoot ?? DefaultLocalRoot;
 
@@ -26,7 +26,7 @@ internal static class AppDataPaths
                 string fullPath = Path.GetFullPath(launcher);
                 if (!File.Exists(fullPath)) return null;
                 string? directory = Path.GetDirectoryName(fullPath);
-                return directory is null ? null : Path.Combine(directory, "KillerPDF-Data");
+                return directory is null ? null : Path.Combine(directory, "PDFOffice-Data");
             }
             catch { return null; }
         }

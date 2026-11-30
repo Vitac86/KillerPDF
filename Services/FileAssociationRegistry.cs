@@ -14,24 +14,24 @@ internal static class FileAssociationRegistry
     /// <summary>The file types KillerPDF opens.</summary>
     internal static readonly IReadOnlyList<FileType> Types =
     [
-        new(".pdf", "KillerPDF.pdf", "PDF Document"),
-        new(".epub", "KillerPDF.epub", "EPUB Book"),
-        new(".djvu", "KillerPDF.djvu", "DjVu Document"),
-        new(".djv", "KillerPDF.djvu", "DjVu Document")
+        new(".pdf", "PDFOffice.pdf", "PDF Document"),
+        new(".epub", "PDFOffice.epub", "EPUB Book"),
+        new(".djvu", "PDFOffice.djvu", "DjVu Document"),
+        new(".djv", "PDFOffice.djvu", "DjVu Document")
     ];
 
     /// <summary>The ProgID that lists KillerPDF under Open with for images (#480). It opens them as a new PDF.</summary>
-    internal const string ImageProgId = "KillerPDF.image";
+    internal const string ImageProgId = "PDFOffice.image";
 
     /// <summary>The Explorer verb that saves images as a PDF beside them without opening a window (#479).</summary>
-    internal const string ImageVerb = "KillerPDF.ImagesToPdf";
+    internal const string ImageVerb = "PDFOffice.ImagesToPdf";
 
     /// <summary>The English label of <see cref="ImageVerb"/>; setup passes the translated one.</summary>
-    internal const string ImageVerbEnglishLabel = "Save as KillerPDF";
+    internal const string ImageVerbEnglishLabel = "Save as PDF Office";
 
     /// <summary>Registers every type under <paramref name="root"/> (HKCU or HKLM, or a test key).</summary>
     /// <param name="pdfIconReference">The icon for PDF documents; other types use the app icon.</param>
-    /// <param name="imageVerbLabel">The menu text of the Save as KillerPDF verb on images.</param>
+    /// <param name="imageVerbLabel">The menu text of the Save as PDF Office verb on images.</param>
     /// <param name="commandHandler">Whether the open verb starts KillerPDF's command handler (#513). Only a
     /// machine install passes true: an elevated caller ignores per-user COM classes, so a per-user handler
     /// would fail there with "Class not registered" and open nothing.</param>
@@ -73,21 +73,21 @@ internal static class FileAssociationRegistry
         RegisterImages(root, exePath, command, imageVerbLabel);
 
         // RegisteredApplications capability (used by Default Programs UI)
-        using (var k = root.CreateSubKey(@"Software\KillerPDF\Capabilities"))
+        using (var k = root.CreateSubKey(@"Software\PDFOffice\Capabilities"))
         {
             k.SetValue("ApplicationName", appName);
             k.SetValue("ApplicationDescription", "Lightweight PDF viewer and editor");
         }
-        using (var k = root.CreateSubKey(@"Software\KillerPDF\Capabilities\FileAssociations"))
+        using (var k = root.CreateSubKey(@"Software\PDFOffice\Capabilities\FileAssociations"))
             foreach (FileType type in Types) k.SetValue(type.Extension, type.ProgId);
 
         // #183: without this the killerpdf:// handler never appears in Windows Settings >
         // Default apps > Choose defaults by link type. Maps the scheme to its ProgID.
-        using (var k = root.CreateSubKey(@"Software\KillerPDF\Capabilities\UrlAssociations"))
+        using (var k = root.CreateSubKey(@"Software\PDFOffice\Capabilities\UrlAssociations"))
             k.SetValue(urlScheme, urlScheme);
 
         using (var k = root.CreateSubKey(@"Software\RegisteredApplications"))
-            k.SetValue(appName, @"Software\KillerPDF\Capabilities");
+            k.SetValue(appName, @"Software\PDFOffice\Capabilities");
     }
 
     // Images only gain choices: KillerPDF joins their Open with list and their right-click menu, and the
@@ -148,7 +148,7 @@ internal static class FileAssociationRegistry
     private static void RegisterExplorerOpen(RegistryKey root, string exePath)
     {
         using (var k = root.CreateSubKey(ExplorerOpenClassKey))
-            k.SetValue("", "KillerPDF Explorer open");
+            k.SetValue("", "PDF Office Explorer open");
         using (var k = root.CreateSubKey(ExplorerOpenClassKey + @"\LocalServer32"))
             k.SetValue("", $"\"{exePath}\" {ExplorerOpenServer.Switch}");
     }
@@ -207,7 +207,7 @@ internal static class FileAssociationRegistry
         try { DeleteEmptyKeys(root, @"Software\Classes\SystemFileAssociations"); } catch { }
         try { root.DeleteSubKeyTree(@"Software\Classes\Applications\KillerPDF.App.exe", false); } catch { }
         try { root.DeleteSubKeyTree(@"Software\Classes\Applications\KillerPDF.exe", false); } catch { }
-        try { root.DeleteSubKeyTree(@"Software\KillerPDF\Capabilities", false); } catch { }
+        try { root.DeleteSubKeyTree(@"Software\PDFOffice\Capabilities", false); } catch { }
         try
         {
             using var k = root.OpenSubKey(@"Software\RegisteredApplications", writable: true);

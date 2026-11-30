@@ -30,7 +30,7 @@ namespace KillerPDF
         // Paths
         // ============================================================
 
-        private static readonly string AppName   = "KillerPDF";
+        private static readonly string AppName   = "PDF Office";
         // The public portable file is KillerPDF-Portable.exe. Once installed, shortcuts launch the
         // loose-file application directly so installed startup never pays launcher/extraction cost.
         private static readonly string ExeName   = "KillerPDF.App.exe";
@@ -376,10 +376,10 @@ namespace KillerPDF
         // ============================================================
 
         private static readonly Lazy<SingleInstanceChannel> InstanceChannel = new(() => new(
-            "KillerPDF", WindowsIdentity.GetCurrent().User!.Value,
+            "PDFOffice", WindowsIdentity.GetCurrent().User!.Value,
             Process.GetCurrentProcess().SessionId));
         private static string MutexName => InstanceChannel.Value.MutexName;
-        private const string UninstallCloseCommand = "::KILLERPDF_CLOSE_FOR_UNINSTALL::";
+        private const string UninstallCloseCommand = "::PDFOFFICE_CLOSE_FOR_UNINSTALL::";
         private Mutex? _instanceMutex;
 
         private void StartPipeServer()
@@ -1126,7 +1126,7 @@ namespace KillerPDF
         {
             try
             {
-                using var key = root.OpenSubKey(@"Software\KillerPDF");
+                using var key = root.OpenSubKey(@"Software\PDFOffice");
                 string? path = key?.GetValue("InstallPath") as string;
                 return !string.IsNullOrWhiteSpace(path) && File.Exists(path) ? Path.GetFullPath(path) : null;
             }
@@ -1189,9 +1189,9 @@ namespace KillerPDF
             UnregisterFileHandler(Registry.LocalMachine);
             Services.ProtocolRegistrar.Unregister(Registry.LocalMachine);
             Services.PreviewHandlerRegistration.Unregister(Registry.LocalMachine);
-            try { Registry.LocalMachine.DeleteSubKeyTree(@"Software\KillerPDF"); } catch { }
+            try { Registry.LocalMachine.DeleteSubKeyTree(@"Software\PDFOffice"); } catch { }
             try { Registry.LocalMachine.DeleteSubKeyTree(
-                @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerPDF"); } catch { }
+                @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFOffice"); } catch { }
             string directory = Path.GetDirectoryName(registeredExe ?? MachineInstallExe) ?? MachineInstallDir;
             Services.CommandLinePath.Unregister(directory, machine: true);
             Services.PreviewHandlerRegistration.StopHosts(directory);
@@ -1340,7 +1340,7 @@ namespace KillerPDF
             if (Services.InstallPayloadOwnership.Read(directory) is { } owned) Services.InstallPayloadOwnership.Remove(owned);
             try
             {
-                using var key = Registry.CurrentUser.OpenSubKey(@"Software\KillerPDF", writable: true);
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\PDFOffice", writable: true);
                 key?.DeleteValue("Installed", throwOnMissingValue: false);
                 key?.DeleteValue("InstallPath", throwOnMissingValue: false);
             }
@@ -1348,7 +1348,7 @@ namespace KillerPDF
             UnregisterFileHandler(Registry.CurrentUser);
             Services.ProtocolRegistrar.Unregister(Registry.CurrentUser);
             try { Registry.CurrentUser.DeleteSubKeyTree(
-                @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerPDF",
+                @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFOffice",
                 throwOnMissingSubKey: false); }
             catch { }
         }
@@ -1441,7 +1441,7 @@ namespace KillerPDF
         /// </summary>
         private static readonly string UserTempDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "KillerPDF", "Temp");
+            "PDFOffice", "Temp");
         private static readonly Lazy<ProcessTempFiles> SessionTempFiles = new(() => new(
             AppDataPaths.StartupSmokeRoot is { } isolatedRoot ? Path.Combine(isolatedRoot, "Temp")
                 : IsStartupSmoke ? Path.Combine(SmokeDataRoot, "Temp") : UserTempDir));
@@ -1484,7 +1484,7 @@ namespace KillerPDF
                 return Services.AppDataPaths.GetPortableSetting(name);
             try
             {
-                using var key = Registry.CurrentUser.OpenSubKey(@"Software\KillerPDF\Settings");
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\PDFOffice\Settings");
                 return key?.GetValue(name) as string;
             }
             catch { return null; }
@@ -1500,7 +1500,7 @@ namespace KillerPDF
             }
             try
             {
-                using var key = Registry.CurrentUser.CreateSubKey(@"Software\KillerPDF\Settings");
+                using var key = Registry.CurrentUser.CreateSubKey(@"Software\PDFOffice\Settings");
                 key.SetValue(name, value);
             }
             catch { /* best-effort */ }
@@ -1516,7 +1516,7 @@ namespace KillerPDF
             }
             try
             {
-                using var key = Registry.CurrentUser.OpenSubKey(@"Software\KillerPDF\Settings", writable: true);
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\PDFOffice\Settings", writable: true);
                 key?.DeleteValue(name, throwOnMissingValue: false);
             }
             catch { /* best-effort */ }
@@ -1536,7 +1536,7 @@ namespace KillerPDF
             if (Services.AppDataPaths.PortableRoot is not null)
                 TryDeleteDir(Services.AppDataPaths.UserRoot);
             else
-                try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\KillerPDF\Settings", throwOnMissingSubKey: false); } catch { }
+                try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\PDFOffice\Settings", throwOnMissingSubKey: false); } catch { }
             // #502: the stored session lives beside the settings, outside the registry.
             _sessionSaveTimer?.Stop();
             ForgetClosedSessionWindows();
@@ -1550,7 +1550,7 @@ namespace KillerPDF
             // Legacy temp PDFs that may linger in %TEMP%.
             try
             {
-                foreach (var f in Directory.GetFiles(Path.GetTempPath(), "killerpdf_*.pdf"))
+                foreach (var f in Directory.GetFiles(Path.GetTempPath(), "pdfoffice_*.pdf"))
                     try { File.Delete(f); } catch { }
             }
             catch { }
@@ -1612,7 +1612,7 @@ namespace KillerPDF
 
         private static bool IsInstalled()
         {
-            using var key = Registry.CurrentUser.OpenSubKey(@"Software\KillerPDF");
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\PDFOffice");
             if (key is null) return false;
             return key.GetValue("Installed") is int i && i == 1;
         }
@@ -1622,7 +1622,7 @@ namespace KillerPDF
             using var key = Registry.CurrentUser.OpenSubKey(
                 @"Software\Microsoft\Windows\Shell\Associations\FileAssociations\.pdf\UserChoice");
             return key?.GetValue("ProgId") is string progId &&
-                   progId.Equals("KillerPDF.pdf", StringComparison.OrdinalIgnoreCase);
+                   progId.Equals("PDFOffice.pdf", StringComparison.OrdinalIgnoreCase);
         }
 
         // ============================================================
@@ -2119,8 +2119,8 @@ namespace KillerPDF
             // rolls a failed upgrade back to the old copy, so there the version comes last. A fresh
             // install and the app's own installs have nothing to roll back to, so they record it
             // first. The size is measured last on every path, once every file is in place.
-            const string uninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerPDF";
-            using (var key = registryRoot.CreateSubKey(@"Software\KillerPDF"))
+            const string uninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFOffice";
+            using (var key = registryRoot.CreateSubKey(@"Software\PDFOffice"))
             {
                 key.SetValue("Installed", 1);
                 key.SetValue("InstallPath", exePath);
@@ -2170,7 +2170,7 @@ namespace KillerPDF
 
             void RecordVersion()
             {
-                using (var key = registryRoot.CreateSubKey(@"Software\KillerPDF"))
+                using (var key = registryRoot.CreateSubKey(@"Software\PDFOffice"))
                     key.SetValue("Version", AppVersion.Display);
                 using (var key = registryRoot.CreateSubKey(uninstallKey))
                 {
@@ -2250,10 +2250,10 @@ namespace KillerPDF
 
             // Registry cleanup
             Services.PreviewHandlerRegistration.Unregister(Registry.CurrentUser);
-            try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\KillerPDF"); } catch { }
+            try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\PDFOffice"); } catch { }
             Services.ProtocolRegistrar.Unregister();
             try { Registry.CurrentUser.DeleteSubKeyTree(
-                @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerPDF"); } catch { }
+                @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFOffice"); } catch { }
             UnregisterFileHandler(Registry.CurrentUser);
             string installedDirectory = Path.GetDirectoryName(currentExe) ?? AppContext.BaseDirectory;
             Services.CommandLinePath.Unregister(installedDirectory, machine: false);
@@ -2276,9 +2276,9 @@ namespace KillerPDF
                 Services.CommandLinePath.Unregister(installedDirectory, machine: true);
                 TryDeleteDir(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
                     AppName + " Update"));
-                try { Registry.LocalMachine.DeleteSubKeyTree(@"Software\KillerPDF"); } catch { }
+                try { Registry.LocalMachine.DeleteSubKeyTree(@"Software\PDFOffice"); } catch { }
                 try { Registry.LocalMachine.DeleteSubKeyTree(
-                    @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerPDF"); } catch { }
+                    @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PDFOffice"); } catch { }
             }
 
             // A preview surrogate holding the handler would keep the folder from being removed.

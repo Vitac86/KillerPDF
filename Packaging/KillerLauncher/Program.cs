@@ -15,7 +15,7 @@ namespace KillerLauncher
 {
     internal static class Program
     {
-        private const string ProductName = "KillerPDF";
+        private const string ProductName = "PDF Office";
         private const string InnerExeName = "KillerPDF.App.exe";
         private const string PayloadResourceName = "KillerLauncher.payload.zip";
         private const string ManifestName = "payload.manifest";
@@ -348,7 +348,7 @@ namespace KillerLauncher
 
         internal static string DesktopShortcutPath(bool machine) => Path.Combine(Environment.GetFolderPath(machine
             ? Environment.SpecialFolder.CommonDesktopDirectory
-            : Environment.SpecialFolder.DesktopDirectory), "KillerPDF.lnk");
+            : Environment.SpecialFolder.DesktopDirectory), "PDF Office.lnk");
 
         /// <summary>
         /// True when the desktop shortcut exists and opens the copy installed in
@@ -387,7 +387,7 @@ namespace KillerLauncher
 
         // The File Explorer and Outlook preview handler (#410), registered by the app's /preview pass.
         private const string PreviewHandlerServerKey =
-            @"Software\Classes\CLSID\{0EB8F20D-6E18-4B80-9CDF-FF663C52B5BD}\InprocServer32";
+            @"Software\Classes\CLSID\{C2C28B86-3A95-4DA8-BC4E-5F4F0BD6DB8F}\InprocServer32";
 
         private static bool HasPreviewHandler(bool machine)
         {

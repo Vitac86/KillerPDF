@@ -14,17 +14,17 @@ namespace KillerPDF.Services;
 internal static class PreviewHandlerRegistration
 {
     /// <summary>Matches PdfPreviewHandler.ClassId in the PreviewHandler project.</summary>
-    internal const string ClassId = "{0EB8F20D-6E18-4B80-9CDF-FF663C52B5BD}";
-    internal const string AppId = "{CC8F3FF2-266A-4827-9CFA-964310EB6676}";
+    internal const string ClassId = "{C2C28B86-3A95-4DA8-BC4E-5F4F0BD6DB8F}";
+    internal const string AppId = "{7BF82D2A-E297-4C5B-AE84-91AA3AE95FA2}";
     internal const string HostFileName = "KillerPDF.PreviewHandler.comhost.dll";
     private const string PreviewExtension = "{8895b1c6-b41f-4c1c-a562-0d564250836f}";
-    private const string DisplayName = "KillerPDF Preview Handler";
-    private const string StateKey = @"Software\KillerPDF\PreviewHandler";
+    private const string DisplayName = "PDF Office Preview Handler";
+    private const string StateKey = @"Software\PDFOffice\PreviewHandler";
     private const string PreviousValue = "PreviousPdfPreview";
 
     private static string ClassKey => @"Software\Classes\CLSID\" + ClassId;
     private static string ExtensionKey => @"Software\Classes\.pdf\shellex\" + PreviewExtension;
-    private static string ProgIdKey => @"Software\Classes\KillerPDF.pdf\shellex\" + PreviewExtension;
+    private static string ProgIdKey => @"Software\Classes\PDFOffice.pdf\shellex\" + PreviewExtension;
 
     internal static bool IsRegistered(RegistryKey root)
     {

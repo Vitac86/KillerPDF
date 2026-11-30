@@ -7,8 +7,8 @@ namespace KillerPDF.Services
 {
     internal static class ProtocolRegistrar
     {
-        internal const string Scheme = "killerpdf";
-        private const string RegistryPath = @"Software\Classes\killerpdf";
+        internal const string Scheme = "pdfoffice";
+        private const string RegistryPath = @"Software\Classes\pdfoffice";
 
         internal static void Register() => Register(Registry.CurrentUser, null);
 
@@ -24,7 +24,7 @@ namespace KillerPDF.Services
                     ?? throw new InvalidOperationException("The current executable path is unavailable.");
                 using var protocol = root.CreateSubKey(RegistryPath);
                 if (protocol == null) return;
-                protocol.SetValue("", "URL:KillerPDF Protocol");
+                protocol.SetValue("", "URL:PDF Office Protocol");
                 protocol.SetValue("URL Protocol", "");
                 using (var icon = protocol.CreateSubKey("DefaultIcon"))
                     icon?.SetValue("", $"\"{appPath}\",0");

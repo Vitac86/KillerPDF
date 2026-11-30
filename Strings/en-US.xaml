@@ -126,7 +126,7 @@ The page can be replaced with an image of itself with the marked areas blacked o
     <sys:String x:Key="Str_TT_CollapseSidebar">Collapse sidebar (F9)</sys:String>
     <sys:String x:Key="Str_TT_ExpandSidebar">Expand sidebar (F9)</sys:String>
     <sys:String x:Key="Str_TT_KeyboardShortcuts">Keyboard shortcuts (F1)</sys:String>
-    <sys:String x:Key="Str_TT_About">About KillerPDF (F12)</sys:String>
+    <sys:String x:Key="Str_TT_About">About PDF Office (F12)</sys:String>
 
     <!-- ── About overlay ─────────────────────────────────────────────── -->
     <sys:String x:Key="Str_About_Version">VERSION</sys:String>
@@ -247,7 +247,7 @@ The page can be replaced with an image of itself with the marked areas blacked o
     <sys:String x:Key="Str_Ready">Ready</sys:String>
     <sys:String x:Key="Str_Status_Ready">Ready</sys:String>
     <sys:String x:Key="Str_Portable">PORTABLE</sys:String>
-    <sys:String x:Key="Str_InstallBtn">Install KillerPDF</sys:String>
+    <sys:String x:Key="Str_InstallBtn">Install PDF Office</sys:String>
 
     <!-- ── Status messages (format strings - use string.Format) ─────── -->
     <sys:String x:Key="Str_Opened">Opened {0} ({1} page(s))</sys:String>
@@ -265,18 +265,18 @@ The page can be replaced with an image of itself with the marked areas blacked o
     <sys:String x:Key="Str_Print_LowQuality_Prompt">“{0}” allows printing only at low quality. Enter the owner password to print at full quality, or cancel to print at low quality.</sys:String>
     <sys:String x:Key="Str_Print_Refused_Certificate">Printing is not allowed. The certificate this PDF is encrypted for does not permit printing, and no password lifts that.</sys:String>
     <sys:String x:Key="Str_Protection_Prompt">“{0}” carries limits set by its owner, and this would write it without them. Enter the owner password to go ahead.</sys:String>
-    <sys:String x:Key="Str_Protection_Refused">Nothing was written. The result would not keep the limits the owner of this PDF set, and KillerPDF writes it only with the owner password.</sys:String>
+    <sys:String x:Key="Str_Protection_Refused">Nothing was written. The result would not keep the limits the owner of this PDF set, and PDF Office writes it only with the owner password.</sys:String>
     <sys:String x:Key="Str_Protection_Refused_Certificate">Nothing was written. The result would not keep the limits set for your certificate, and no password lifts those.</sys:String>
-    <sys:String x:Key="Str_Protection_Unreadable">KillerPDF could not read the protection of this PDF, so nothing was saved or printed. {0} Try again, or close the tab and open the file again.</sys:String>
-    <sys:String x:Key="Str_Print_Refused">Printing is not allowed. The owner of this PDF has restricted printing, and KillerPDF prints it only with the owner password.</sys:String>
+    <sys:String x:Key="Str_Protection_Unreadable">PDF Office could not read the protection of this PDF, so nothing was saved or printed. {0} Try again, or close the tab and open the file again.</sys:String>
+    <sys:String x:Key="Str_Print_Refused">Printing is not allowed. The owner of this PDF has restricted printing, and PDF Office prints it only with the owner password.</sys:String>
     <sys:String x:Key="Str_Restricted_UnlockFailed">That is the owner password, but “{0}” could not be unlocked: {1}</sys:String>
     <sys:String x:Key="Str_St_SavedProtected">Saved {0} with its protection</sys:String>
     <sys:String x:Key="Str_Form_TwinsKept">Fields that share a name could not all take the value, so they now differ: {0}</sys:String>
-    <sys:String x:Key="Str_Restricted_OwnerRequired">“{0}” restricts editing, so KillerPDF needs its owner password to open it.</sys:String>
+    <sys:String x:Key="Str_Restricted_OwnerRequired">“{0}” restricts editing, so PDF Office needs its owner password to open it.</sys:String>
     <sys:String x:Key="Str_OpenedReadOnlyXRef">Opened {0} read-only because of a non-standard XRef table ({1} page(s))</sys:String>
     <sys:String x:Key="Str_OpenedRepaired">Opened a repaired copy of {0}; save to keep changes ({1} page(s))</sys:String>
     <sys:String x:Key="Str_Save_ReferenceRepairs">Saved with repairs to broken references. Missing content was not recovered.</sys:String>
-    <sys:String x:Key="Str_Save_DamagedEncrypted">This PDF is damaged and password protected, so KillerPDF cannot repair or save it. The original file has not been changed.</sys:String>
+    <sys:String x:Key="Str_Save_DamagedEncrypted">This PDF is damaged and password protected, so PDF Office cannot repair or save it. The original file has not been changed.</sys:String>
     <sys:String x:Key="Str_Save_DamagedSigned">This PDF is damaged and carries a digital signature. Saving would break the signature, so the file was not changed.</sys:String>
     <sys:String x:Key="Str_Save_DamagedCertified">This PDF is damaged and certified by its author. Saving would break the certification, so the file was not changed.</sys:String>
     <sys:String x:Key="Str_Save_DamagedUsageRights">This PDF is damaged and carries Reader usage rights. Saving would break them, so the file was not changed.</sys:String>
@@ -359,8 +359,8 @@ Saving replaces the file and removes its signature. To keep the signed file, can
 Saving now overwrites the file and those changes will be lost. Save the other pane first if you want to keep them.</sys:String>
     <sys:String x:Key="Str_St_SplitOn">Split pane on. Press {0} to close it</sys:String>
     <sys:String x:Key="Str_St_SplitOff">Split pane off</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallTitle">Install KillerPDF</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallMsg">Install KillerPDF on this computer?</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallTitle">Install PDF Office</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallMsg">Install PDF Office on this computer?</sys:String>
     <sys:String x:Key="Str_Dlg_InstallBullets">Installing copies the app to your Programs folder for faster startup and adds a Start menu entry. You can keep or delete this portable file afterward.</sys:String>
     <sys:String x:Key="Str_Dlg_UpdateMachineMsg" xml:space="preserve">Update the existing all-users installation of KillerPDF?
 
@@ -371,27 +371,27 @@ This replaces the installed copy with the faster multi-file version. You can kee
     <sys:String x:Key="Str_Dlg_OneInstallOnly" xml:space="preserve">KillerPDF is already installed for everyone on this computer. Update that installation, or uninstall it before choosing a per-user install.
 
 KillerPDF will not create two installed copies.</sys:String>
-    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerPDF is already installed for everyone on this computer, so this updates that copy. Windows will ask for permission.</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">PDF Office is already installed for everyone on this computer, so this updates that copy. Windows will ask for permission.</sys:String>
     <sys:String x:Key="Str_Dlg_SaveBeforeInstall">Please save your changes before installing.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">Install</sys:String>
     <sys:String x:Key="Str_Btn_DoUpdate">Update</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Add a desktop shortcut</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Install for everyone on this computer (needs admin)</sys:String>
-    <sys:String x:Key="Str_Status_InstallFailed">Install did not complete. KillerPDF is still running portable.</sys:String>
-    <sys:String x:Key="Str_Status_RelaunchDeferred">Installation finished. KillerPDF stayed open to protect work changed during installation.</sys:String>
+    <sys:String x:Key="Str_Status_InstallFailed">Install did not complete. PDF Office is still running portable.</sys:String>
+    <sys:String x:Key="Str_Status_RelaunchDeferred">Installation finished. PDF Office stayed open to protect work changed during installation.</sys:String>
     <sys:String x:Key="Str_Dlg_SetDefaultPdfMsg" xml:space="preserve">Would you like to set KillerPDF as your default PDF viewer?
 
 This opens Default Apps in Windows Settings.</sys:String>
     <sys:String x:Key="Str_Dlg_UnsavedClose">This file has unsaved changes. Save them before closing it?</sys:String>
-    <sys:String x:Key="Str_Dlg_UnsavedExit">You have unsaved changes. Save them before closing KillerPDF?</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsavedExit">You have unsaved changes. Save them before closing PDF Office?</sys:String>
     <sys:String x:Key="Str_Dlg_PageOutOfRange" xml:space="preserve">This document has {0} page(s) sized outside what Adobe Reader supports (3 to 14,400 points per side), and Adobe shows these as blank pages.
 
 Scale them to a supported size? The pages keep their look and proportions.</sys:String>
     <sys:String x:Key="Str_Dlg_FailedOpen" xml:space="preserve">Failed to open PDF:
 {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_AppTitle">KillerPDF</sys:String>
-    <sys:String x:Key="Str_Dlg_CloseAllDocs">You have {0} open documents. Would you like KillerPDF to close them all when you quit the app?</sys:String>
-    <sys:String x:Key="Str_Dlg_CloseAllDocsOne">You have 1 open document. Would you like KillerPDF to close it when you quit the app?</sys:String>
+    <sys:String x:Key="Str_Dlg_AppTitle">PDF Office</sys:String>
+    <sys:String x:Key="Str_Dlg_CloseAllDocs">You have {0} open documents. Would you like PDF Office to close them all when you quit the app?</sys:String>
+    <sys:String x:Key="Str_Dlg_CloseAllDocsOne">You have 1 open document. Would you like PDF Office to close it when you quit the app?</sys:String>
     <sys:String x:Key="Str_Dlg_RememberChoice">Remember my choice</sys:String>
 
 
@@ -581,7 +581,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Print_SecColor">COLOR</sys:String>
     <sys:String x:Key="Str_Print_ColorHandling">Color handling</sys:String>
     <sys:String x:Key="Str_Print_PrinterManagesColor">Printer manages colors</sys:String>
-    <sys:String x:Key="Str_Print_AppManagesColor">KillerPDF manages colors</sys:String>
+    <sys:String x:Key="Str_Print_AppManagesColor">PDF Office manages colors</sys:String>
     <sys:String x:Key="Str_Print_NoRgbPrinterProfile">Import an RGB printer profile in Color Management to choose it here.</sys:String>
     <sys:String x:Key="Str_Print_PrinterProfileUnusable">This profile has no usable tables for printing. Choose another profile.</sys:String>
     <sys:String x:Key="Str_Print_TurnOffDriverColor">Turn off color management in the printer properties too, or the colors get converted twice.</sys:String>
@@ -845,7 +845,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Drop_RepairFailed">The file could not be repaired, so nothing was merged.</sys:String>
     <sys:String x:Key="Str_Import_NoPages">{0} has no pages, so there is nothing to merge.</sys:String>
     <sys:String x:Key="Str_Drop_ManyTabs">This will open {0} separate tabs. Continue?</sys:String>
-    <sys:String x:Key="Str_Drop_TooMany">This folder or archive has {0} files. KillerPDF will open only the first {1}. Continue?</sys:String>
+    <sys:String x:Key="Str_Drop_TooMany">This folder or archive has {0} files. PDF Office will open only the first {1}. Continue?</sys:String>
     <sys:String x:Key="Str_Status_Merged">Merged {0} files, not yet saved</sys:String>
     <sys:String x:Key="Str_Drop_Merging">Merging files...</sys:String>
     <sys:String x:Key="Str_Drop_MergeCanceled">Merge canceled</sys:String>
@@ -1083,14 +1083,14 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_KS_FullScreen">Full screen</sys:String>
     <sys:String x:Key="Str_FullScreen_Hint">Press {0} or Esc to exit full screen</sys:String>
     <!-- Quit prompt (family standard) -->
-    <sys:String x:Key="Str_Dlg_QuitMsg">Quit KillerPDF?</sys:String>
+    <sys:String x:Key="Str_Dlg_QuitMsg">Quit PDF Office?</sys:String>
     <sys:String x:Key="Str_Chk_CloseTabs">Close my open tabs</sys:String>
     <sys:String x:Key="Str_Btn_Quit">Quit</sys:String>
     <sys:String x:Key="Str_Btn_CancelDlg">Cancel</sys:String>
 
 
     <!-- Status-bar messages (extracted from code) -->
-    <sys:String x:Key="Str_St_DataCleared">All KillerPDF data cleared</sys:String>
+    <sys:String x:Key="Str_St_DataCleared">All PDF Office data cleared</sys:String>
     <sys:String x:Key="Str_St_OcrRegionCanceled">OCR region canceled</sys:String>
     <sys:String x:Key="Str_St_Erased">Erased</sys:String>
     <sys:String x:Key="Str_St_Ungrouped">Ungrouped</sys:String>
@@ -1140,7 +1140,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
 
     <!-- Dialog / message-box strings (extracted from code) -->
     <sys:String x:Key="Str_Dlg_SaveBeforeUpdate">Please save your changes before updating.</sys:String>
-    <sys:String x:Key="Str_Dlg_Uninstalled">KillerPDF has been uninstalled.</sys:String>
+    <sys:String x:Key="Str_Dlg_Uninstalled">PDF Office has been uninstalled.</sys:String>
     <sys:String x:Key="Str_Dlg_SelectExtract">Select pages to extract.</sys:String>
     <sys:String x:Key="Str_Dlg_SelectDelete">Select pages to delete.</sys:String>
     <sys:String x:Key="Str_Dlg_NoPrinter">No printer is available.</sys:String>
@@ -1291,8 +1291,8 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Ctx_UpsideDown">Upside Down</sys:String>
     <sys:String x:Key="Str_Filter_Epub">EPUB books</sys:String>
     <sys:String x:Key="Str_Filter_Djvu">DjVu documents</sys:String>
-    <sys:String x:Key="Str_Shell_SaveAsKillerPdf">Save as KillerPDF</sys:String>
-    <sys:String x:Key="Str_ImagesToPdf_Failed">KillerPDF could not make a PDF from {0}.</sys:String>
+    <sys:String x:Key="Str_Shell_SaveAsKillerPdf">Save as PDF Office</sys:String>
+    <sys:String x:Key="Str_ImagesToPdf_Failed">PDF Office could not make a PDF from {0}.</sys:String>
     <sys:String x:Key="Str_Filter_Cert">Certificate files</sys:String>
     <sys:String x:Key="Str_Filter_Text">Text file</sys:String>
     <sys:String x:Key="Str_Filter_Word">Word document</sys:String>
@@ -1354,7 +1354,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Err_DuplicateFailed">Duplicate failed:</sys:String>
     <sys:String x:Key="Str_Err_RepairFailed">Repair failed:</sys:String>
     <sys:String x:Key="Str_Err_OpenProtected">Could not open the protected PDF:</sys:String>
-    <sys:String x:Key="Str_Err_WorkingCopy">KillerPDF could not write its working copy of this PDF. Check that the disk has free space:</sys:String>
+    <sys:String x:Key="Str_Err_WorkingCopy">PDF Office could not write its working copy of this PDF. Check that the disk has free space:</sys:String>
     <sys:String x:Key="Str_Err_NewDocFailed">Could not create new document:</sys:String>
     <sys:String x:Key="Str_Err_FileNotFound">File not found:</sys:String>
     <sys:String x:Key="Str_Err_MergeFailed">Merge failed:</sys:String>
@@ -1478,7 +1478,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_St_SavedWithAnnots">Saved with annotations to {0}</sys:String>
     <sys:String x:Key="Str_Save_PicturesSkipped">Pictures left out because they could not be read: {0}.</sys:String>
     <sys:String x:Key="Str_Save_MarkupFlattened">The markup could not be kept editable and was drawn into the pages.</sys:String>
-    <sys:String x:Key="Str_Print_ShellFailed">KillerPDF could not print {0}.</sys:String>
+    <sys:String x:Key="Str_Print_ShellFailed">PDF Office could not print {0}.</sys:String>
     <sys:String x:Key="Str_St_SavedTo">Saved to {0}</sys:String>
     <sys:String x:Key="Str_St_FlattenedSaved">Flattened PDF saved to {0}</sys:String>
     <sys:String x:Key="Str_St_OcrLanguage">OCR language: {0}</sys:String>
@@ -1544,7 +1544,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_TT_SaveOptions">Save options</sys:String>
     <sys:String x:Key="Str_TT_OcrOptions">OCR options</sys:String>
     <sys:String x:Key="Str_RecentHeading">RECENT</sys:String>
-    <sys:String x:Key="Str_KS_WindowTitle">KillerPDF - Keyboard Shortcuts</sys:String>
+    <sys:String x:Key="Str_KS_WindowTitle">PDF Office - Keyboard Shortcuts</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Update available: {0}</sys:String>
     <sys:String x:Key="Str_About_Unsigned">(not signed or chain failed)</sys:String>
     <sys:String x:Key="Str_About_Downloading">Downloading...</sys:String>
@@ -1557,8 +1557,8 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Always check on startup</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">The downloaded update could not be verified and was discarded. Nothing was installed.</sys:String>
     <sys:String x:Key="Str_UpdateRestartPrepareFailed">The update couldn't be prepared. Your saved PDFs are unchanged. Please try again.</sys:String>
-    <sys:String x:Key="Str_UpdateRestartRestoreFailed">KillerPDF couldn't reopen your previous session. Your saved PDF files are unchanged.</sys:String>
-    <sys:String x:Key="Str_LegacyWindowsNotice">KillerPDF needs Windows 10 or later. Some icons and features will not work on this version of Windows.</sys:String>
+    <sys:String x:Key="Str_UpdateRestartRestoreFailed">PDF Office couldn't reopen your previous session. Your saved PDF files are unchanged.</sys:String>
+    <sys:String x:Key="Str_LegacyWindowsNotice">PDF Office needs Windows 10 or later. Some icons and features will not work on this version of Windows.</sys:String>
     <sys:String x:Key="Str_ClearAllData">Clear all Data</sys:String>
     <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
@@ -1567,7 +1567,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Settings_RasterWarn">Warn before a page becomes a picture</sys:String>
     <sys:String x:Key="Str_ClearDataConfirm" xml:space="preserve">This will delete all saved settings, downloaded OCR language packs, and temporary files.&#10;&#10;Your PDF files are not affected. Continue?</sys:String>
     <sys:String x:Key="Str_ClearDataDone" xml:space="preserve">Settings, language packs, and temp files were cleared.&#10;&#10;Restart KillerPDF to finish clearing any files still in use this session.</sys:String>
-    <sys:String x:Key="Str_Crash_Title">KillerPDF - Unexpected Error</sys:String>
+    <sys:String x:Key="Str_Crash_Title">PDF Office - Unexpected Error</sys:String>
     <sys:String x:Key="Str_Crash_Log">Log: {0}</sys:String>
     <sys:String x:Key="Str_Crash_Copy">Copy Report</sys:String>
     <sys:String x:Key="Str_Crash_OpenLogs">Open Logs</sys:String>
@@ -1663,17 +1663,17 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <!-- ── Browser handoff refusals ────────────────────────────────────── -->
     <sys:String x:Key="Str_Handoff_ConfirmHost">Download and open a PDF from {0}?</sys:String>
     <sys:String x:Key="Str_Handoff_TrustHost">Always open PDFs from this site</sys:String>
-    <sys:String x:Key="Str_Handoff_Failed">KillerPDF could not open the browser PDF.</sys:String>
-    <sys:String x:Key="Str_Handoff_UnknownCommand">That browser command is not one KillerPDF knows.</sys:String>
+    <sys:String x:Key="Str_Handoff_Failed">PDF Office could not open the browser PDF.</sys:String>
+    <sys:String x:Key="Str_Handoff_UnknownCommand">That browser command is not one PDF Office knows.</sys:String>
     <sys:String x:Key="Str_Handoff_MissingUrl">The handoff did not include a PDF address.</sys:String>
     <sys:String x:Key="Str_Handoff_MalformedUrl">The PDF address in the handoff could not be read.</sys:String>
-    <sys:String x:Key="Str_Handoff_SchemeNotAllowed">KillerPDF only opens browser handoffs over https.</sys:String>
+    <sys:String x:Key="Str_Handoff_SchemeNotAllowed">PDF Office only opens browser handoffs over https.</sys:String>
     <sys:String x:Key="Str_Handoff_Unusable">The browser handoff could not be used.</sys:String>
     <sys:String x:Key="Str_Handoff_TooLarge">The PDF is larger than the 256 MB browser handoff limit.</sys:String>
     <sys:String x:Key="Str_Handoff_NotPdf">The downloaded file is not a PDF.</sys:String>
-    <sys:String x:Key="Str_Handoff_DownloadFailed">KillerPDF could not download the PDF.</sys:String>
+    <sys:String x:Key="Str_Handoff_DownloadFailed">PDF Office could not download the PDF.</sys:String>
     <sys:String x:Key="Str_Handoff_TimedOut">The PDF download timed out.</sys:String>
-    <sys:String x:Key="Str_Handoff_FileError">KillerPDF could not save or read the downloaded PDF.</sys:String>
+    <sys:String x:Key="Str_Handoff_FileError">PDF Office could not save or read the downloaded PDF.</sys:String>
     <sys:String x:Key="Str_St_FormFieldDrag">Drag to create a fillable text field</sys:String>
     <sys:String x:Key="Str_St_FormFieldCanceled">Fillable text field canceled</sys:String>
     <sys:String x:Key="Str_St_FormFieldCreateFailed">Could not create the fillable text field</sys:String>
@@ -1885,7 +1885,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Macro_DeleteConfirm">Delete the macro &quot;{0}&quot;?</sys:String>
     <sys:String x:Key="Str_Macro_ImportFailed">Could not import the macro:</sys:String>
     <sys:String x:Key="Str_Macro_ExportFailed">Could not export the macro:</sys:String>
-    <sys:String x:Key="Str_Macro_Files">KillerPDF macro</sys:String>
+    <sys:String x:Key="Str_Macro_Files">PDF Office macro</sys:String>
     <sys:String x:Key="Str_Macro_SelectOutput">Choose macro output</sys:String>
     <sys:String x:Key="Str_Macro_Preview" xml:space="preserve">Macro: {0}&#10;Input: {1}&#10;Output: {2}&#10;&#10;Steps:&#10;{3}&#10;&#10;Run this macro?</sys:String>
     <sys:String x:Key="Str_Macro_Running">Running macro...</sys:String>
@@ -1914,7 +1914,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Sig_RemoveSignature">Remove Signature</sys:String>
     <sys:String x:Key="Str_Sig_ChangeInitials">Change Initials</sys:String>
     <sys:String x:Key="Str_Sig_RemoveInitials">Remove Initials</sys:String>
-    <sys:String x:Key="Str_Dlg_DuplicateInstallTitle">Duplicate KillerPDF installation</sys:String>
+    <sys:String x:Key="Str_Dlg_DuplicateInstallTitle">Duplicate PDF Office installation</sys:String>
     <sys:String x:Key="Str_Dlg_DuplicateInstallMachine" xml:space="preserve">KillerPDF found two installed copies on this computer.&#10;&#10;You are currently running the all-users installation. An older per-user copy is also present, usually because it was in use during an earlier update.&#10;&#10;Remove the unused per-user copy now? Your settings and PDF files will not be removed.</sys:String>
     <sys:String x:Key="Str_Dlg_DuplicateInstallUser" xml:space="preserve">KillerPDF found two installed copies on this computer.&#10;&#10;You are currently running the per-user installation. An all-users copy is also present.&#10;&#10;Remove the unused all-users copy now? Windows will ask for administrator permission. Your settings and PDF files will not be removed.</sys:String>
     <sys:String x:Key="Str_Dlg_InstallUnsigned" xml:space="preserve">Installation refused: the running EXE does not carry a valid Authenticode signature.&#10;&#10;Only signed builds of KillerPDF can be installed.</sys:String>
@@ -1923,7 +1923,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Installation failed:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_InstallNoDesktopShortcut" xml:space="preserve">KillerPDF is installed, but Windows did not allow the desktop shortcut:&#10;{0}&#10;&#10;Open KillerPDF from the Start menu.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevationFailed" xml:space="preserve">Uninstall could not request administrator access:&#10;{0}</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallConfirm">Uninstall KillerPDF from this computer?</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallConfirm">Uninstall PDF Office from this computer?</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerPDF is still running.&#10;Close it, then try uninstalling again.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallNotInstalled" xml:space="preserve">This KillerPDF was not installed here, so nothing was removed.&#10;Delete the folder yourself if you no longer want it.</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Uninstall</sys:String>
@@ -2129,7 +2129,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Tray_Exit">Exit</sys:String>
     <sys:String x:Key="Str_Watch_Title">Automatic folders</sys:String>
     <sys:String x:Key="Str_Watch_Intro">Drop PDFs into the input folder to run a saved macro and save new copies in the output folder.</sys:String>
-    <sys:String x:Key="Str_Watch_RunningNote">Runs while KillerPDF is open, including in the system tray. Originals and existing outputs are kept.</sys:String>
+    <sys:String x:Key="Str_Watch_RunningNote">Runs while PDF Office is open, including in the system tray. Originals and existing outputs are kept.</sys:String>
     <sys:String x:Key="Str_Watch_Input">Input folder</sys:String>
     <sys:String x:Key="Str_Watch_Output">Output folder</sys:String>
     <sys:String x:Key="Str_Watch_Filter">File name filter</sys:String>
@@ -2237,11 +2237,11 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_CmpRpt_Summary">Changed pages: {0}, missing pages: {1}, matching pages: {2}</sys:String>
     <sys:String x:Key="Str_Read_Comment">Comment: {0}</sys:String>
     <sys:String x:Key="Str_Read_CommentBy">Comment by {0}: {1}</sys:String>
-    <sys:String x:Key="Str_Dlg_RenderRecovered">KillerPDF restarted because the window could no longer display. Your unsaved changes were recovered and are open again, ready to save.&#10;&#10;Copies are also kept in {0}. This session uses software rendering.</sys:String>
+    <sys:String x:Key="Str_Dlg_RenderRecovered">PDF Office restarted because the window could no longer display. Your unsaved changes were recovered and are open again, ready to save.&#10;&#10;Copies are also kept in {0}. This session uses software rendering.</sys:String>
     <sys:String x:Key="Str_Dlg_RenderRecoveryIncomplete">Some documents could not be fully recovered:&#10;{0}&#10;&#10;Available recovery files are kept in {1}. Review the recovered copies before saving.</sys:String>
     <sys:String x:Key="Str_Dlg_RenderRecoveryNotReopened">Some documents could not be fully recovered:&#10;{0}&#10;&#10;Available recovery files are kept in {1}.</sys:String>
     <sys:String x:Key="Str_Dlg_RenderRecoveryNoFolder">No folder was available for a recovery copy, so the unsaved changes could not be kept.</sys:String>
-    <sys:String x:Key="Str_Dlg_RenderRestarted">KillerPDF restarted because the window could no longer display. Your open documents were reopened. This session uses software rendering.</sys:String>
+    <sys:String x:Key="Str_Dlg_RenderRestarted">PDF Office restarted because the window could no longer display. Your open documents were reopened. This session uses software rendering.</sys:String>
     <sys:String x:Key="Str_Read_MarkedText">Marked text: &quot;{0}&quot;</sys:String>
     <sys:String x:Key="Str_Read_MarkedNoText">Marked text</sys:String>
     <sys:String x:Key="Str_Read_Drawing">Drawing</sys:String>
@@ -2255,7 +2255,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_Color_Yellow">Yellow</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
     <sys:String x:Key="Str_CertCatalog_Title">Certificates</sys:String>
-    <sys:String x:Key="Str_CertCatalog_Hint">Windows certificates are read-only. Imported certificates are stored only in KillerPDF. Importing does not trust a certificate.</sys:String>
+    <sys:String x:Key="Str_CertCatalog_Hint">Windows certificates are read-only. Imported certificates are stored only in PDF Office. Importing does not trust a certificate.</sys:String>
     <sys:String x:Key="Str_CertCatalog_Search">Search certificates</sys:String>
     <sys:String x:Key="Str_CertCatalog_Empty">No certificates match your search.</sys:String>
     <sys:String x:Key="Str_CertCatalog_Import">Import Certificate</sys:String>
@@ -2273,21 +2273,21 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_CertCatalog_WindowsMachineRoots">Windows: Computer roots</sys:String>
     <sys:String x:Key="Str_CertCatalog_WindowsUserIntermediates">Windows: Current user intermediates</sys:String>
     <sys:String x:Key="Str_CertCatalog_WindowsMachineIntermediates">Windows: Computer intermediates</sys:String>
-    <sys:String x:Key="Str_CertCatalog_Local">KillerPDF</sys:String>
+    <sys:String x:Key="Str_CertCatalog_Local">PDF Office</sys:String>
     <sys:String x:Key="Str_CertCatalog_Trusted">Trusted root</sys:String>
     <sys:String x:Key="Str_CertCatalog_Untrusted">Not trusted</sys:String>
     <sys:String x:Key="Str_CertCatalog_Expired">Expired</sys:String>
     <sys:String x:Key="Str_CertCatalog_NotYetValid">Not yet valid</sys:String>
-    <sys:String x:Key="Str_CertCatalog_TrustPrompt">Trust "{0}" as a root in KillerPDF? Certificates it issues can then be accepted for signature verification. Windows trust will stay unchanged.</sys:String>
-    <sys:String x:Key="Str_CertCatalog_RemovePrompt">Remove "{0}" from the KillerPDF certificate catalog?</sys:String>
+    <sys:String x:Key="Str_CertCatalog_TrustPrompt">Trust "{0}" as a root in PDF Office? Certificates it issues can then be accepted for signature verification. Windows trust will stay unchanged.</sys:String>
+    <sys:String x:Key="Str_CertCatalog_RemovePrompt">Remove "{0}" from the PDF Office certificate catalog?</sys:String>
     <sys:String x:Key="Str_CertCatalog_Error">Could not update the certificate catalog:</sys:String>
     <sys:String x:Key="Str_CertCatalog_LoadError">Could not read the certificate list:</sys:String>
     <sys:String x:Key="Str_CertCatalog_WrongFileType">Choose a public certificate file (.cer, .crt, or .pem).</sys:String>
     <sys:String x:Key="Str_CertCatalog_NotACertificate">The file does not contain a readable public certificate.</sys:String>
     <sys:String x:Key="Str_CertCatalog_PrivateKey">Private keys and PFX files are not accepted. Import only public certificates.</sys:String>
     <sys:String x:Key="Str_CertCatalog_TooLarge">The certificate file is empty or too large.</sys:String>
-    <sys:String x:Key="Str_CertCatalog_Full">KillerPDF can store up to {0} imported certificates.</sys:String>
-    <sys:String x:Key="Str_CertCatalog_Damaged">The KillerPDF certificate catalog cannot be read and was left unchanged. Signatures are checked against Windows trust only. To start over, delete {0}.</sys:String>
+    <sys:String x:Key="Str_CertCatalog_Full">PDF Office can store up to {0} imported certificates.</sys:String>
+    <sys:String x:Key="Str_CertCatalog_Damaged">The PDF Office certificate catalog cannot be read and was left unchanged. Signatures are checked against Windows trust only. To start over, delete {0}.</sys:String>
     <sys:String x:Key="Str_CertCatalog_Imported">Imported {0} certificate(s). Review a root before choosing Trust as Root.</sys:String>
     <sys:String x:Key="Str_CertCatalog_ReadOnly">Managed by Windows.</sys:String>
     <sys:String x:Key="Str_CertCatalog_Type">Certificate type</sys:String>
@@ -2377,7 +2377,7 @@ Scale them to a supported size? The pages keep their look and proportions.</sys:
     <sys:String x:Key="Str_CM_ProofUnavailablePage">Printer proof is unavailable for this page. Showing normal color.</sys:String>
     <sys:String x:Key="Str_CM_WorkingCmyk">Working CMYK profile</sys:String>
     <sys:String x:Key="Str_CM_WorkingCmykBuiltIn">CGATS TR 001 (built in)</sys:String>
-    <sys:String x:Key="Str_CM_WorkingCmykHint">Used for CMYK colors without their own profile wherever KillerPDF shows, prints or exports a page. This setting applies to every document.</sys:String>
+    <sys:String x:Key="Str_CM_WorkingCmykHint">Used for CMYK colors without their own profile wherever PDF Office shows, prints or exports a page. This setting applies to every document.</sys:String>
     <sys:String x:Key="Str_Epub_ChapterUnavailable">This chapter could not be displayed.</sys:String>
     <sys:String x:Key="Str_Epub_ChaptersUnavailable">Chapters that could not be displayed: {0}</sys:String>
     <sys:String x:Key="Str_Native_Opening">Opening {0}...</sys:String>

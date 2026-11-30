@@ -12,12 +12,12 @@ namespace KillerPDF.PreviewHandler;
 [ComVisible(true)]
 [Guid(ClassId)]
 [ClassInterface(ClassInterfaceType.None)]
-[ProgId("KillerPDF.PreviewHandler")]
+[ProgId("PDFOffice.PreviewHandler")]
 public sealed partial class PdfPreviewHandler : IPreviewHandler, IPreviewHandlerVisuals, IInitializeWithStream,
     IObjectWithSite, IOleWindow
 {
     /// <summary>Matches PreviewHandlerRegistration.ClassId in the app.</summary>
-    public const string ClassId = "0EB8F20D-6E18-4B80-9CDF-FF663C52B5BD";
+    public const string ClassId = "C2C28B86-3A95-4DA8-BC4E-5F4F0BD6DB8F";
 
     private const int Ok = 0;
     private const int False = 1;
