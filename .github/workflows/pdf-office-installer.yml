@@ -56,6 +56,18 @@ jobs:
           name: PDF-Office-Installer
           path: dist/
           if-no-files-found: error
+      - name: Print startup diagnostics
+        if: failure()
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'pdf-office-smoke'
+          foreach ($name in @('startup.log','stderr.log','stdout.log')) {
+            $path = Join-Path $dir $name
+            if (Test-Path -LiteralPath $path) {
+              Write-Host "=== $name ==="
+              Get-Content -LiteralPath $path
+            }
+          }
       - name: Upload startup evidence
         if: always()
         uses: actions/upload-artifact@v4
