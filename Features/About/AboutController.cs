@@ -78,11 +78,12 @@ namespace KillerPDF.Features.About
 
         internal AboutController(IAboutHost host) => _host = host;
 
-        internal static bool StartupCheckEnabled => ThemeManager.GetSetting(StartupCheckSetting) != "0";
+        internal static bool StartupCheckEnabled => AppInfo.NetworkUpdatesEnabled && ThemeManager.GetSetting(StartupCheckSetting) != "0";
 
         /// <summary>Saves the startup check choice from either the About checkbox or the prompt.</summary>
         internal void SetStartupCheck(bool enabled)
         {
+            enabled = enabled && AppInfo.NetworkUpdatesEnabled;
             ThemeManager.SetSetting(StartupCheckSetting, enabled ? "1" : "0");
             _host.StartupUpdateCheck = enabled;
         }
@@ -181,7 +182,7 @@ namespace KillerPDF.Features.About
                 }));
             });
 
-            CheckForUpdate();
+            if (AppInfo.NetworkUpdatesEnabled) CheckForUpdate();
         }
 
         /// <summary>Opens the release page for the running version.</summary>

@@ -1,3 +1,21 @@
+# PDF Office — minimal portable fork
+
+This is a modified fork of KillerPDF 1.9.8 by Steve the Killer. GPL-3.0 application; MPL-2.0 engine. Original licenses and attribution are retained. Changes: neutral red PDF icon, primary display name, disabled in-app update checks, explicit ONNX Runtime telemetry opt-out, and a blank manually opened issue form instead of prefilled crash diagnostics.
+
+Original PDF editing, URL downloads, external links, OCR model downloads, signing, TSA and certificate verification are retained. No additional offline mode, firewall rules or functional restrictions are introduced. No independent dependency or traffic audit has been completed; the official native ONNX package still contains telemetry implementation.
+
+## Build for Windows
+
+Install the .NET SDK selected by global.json, then run from the repository root:
+
+```powershell
+.\build\build-portable.ps1 -Configuration Release -PackageKind Portable
+```
+
+Output: `bin\Release\net10.0-windows\publish\KillerPDF-Portable.exe`. GitHub Actions packages it under the name PDF-Office-Portable.exe.
+
+## Upstream documentation
+
 <p align="center">
   <a href="https://killerpdf.net"><img src="docs/wordmark.png" height="180" alt="KillerPDF wordmark: a free, open-source PDF editor for Windows"></a>
 </p>

@@ -77,6 +77,7 @@ namespace KillerPDF
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            Environment.SetEnvironmentVariable("ORT_DISABLE_TELEMETRY", "1");
             // #513: read first, while the Shift of a Shift+Enter in Explorer may still be down.
             StartedWithShift = Services.ShiftLaunch.ShiftHeld();
             // The elevated machine-update helper (Services/TrustedUpdate.cs) runs headless and exits.
@@ -979,24 +980,8 @@ namespace KillerPDF
             {
                 try
                 {
-                    // The issue is public, so paths in the message and stack lose their folders.
-                    string message = Services.CrashTextScrub.Paths(ex.Message);
-                    string fullStack = Services.CrashTextScrub.Paths(ex.StackTrace);
-                    var msgLen = Math.Min(80, message.Length);
-                    var title  = Uri.EscapeDataString(
-                        $"Crash: {ex.GetType().Name}: {message[..msgLen]}");
-                    var stack  = fullStack.Length > 800
-                        ? fullStack[..800] + "\n... (truncated)"
-                        : fullStack.Length > 0 ? fullStack : "(no stack trace)";
-                    var body = Uri.EscapeDataString(
-                        $"**Version:** {AppVersion.Display}\n" +
-                        $"**OS:** {Environment.OSVersion}\n" +
-                        $"**Exception:** `{ex.GetType().FullName}`\n" +
-                        $"**Message:** {message}\n\n" +
-                        $"```\n{stack}\n```\n\n" +
-                        "_The crash log is in KillerPDF's log folder._");
-                    Process.Start(new ProcessStartInfo(
-                        $"https://github.com/SteveTheKiller/KillerPDF/issues/new?title={title}&body={body}")
+                    // Open a blank issue only. No exception, filenames or document data in the URL.
+                    Process.Start(new ProcessStartInfo("https://github.com/Vitac86/KillerPDF/issues/new")
                         { UseShellExecute = true });
                 }
                 catch { }

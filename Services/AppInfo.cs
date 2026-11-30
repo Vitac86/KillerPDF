@@ -12,13 +12,16 @@ namespace KillerPDF.Services
     internal static class AppInfo
     {
         /// <summary>owner/repo used for update checks and release links.</summary>
-        internal const string GitHubRepo = "SteveTheKiller/KillerPDF";
+        internal const string GitHubRepo = "Vitac86/KillerPDF";
 
         /// <summary>Release asset name, and the on-disk name of the exe it replaces.</summary>
         internal const string ExeName = "KillerPDF.exe";
 
         /// <summary>Name shown in prompts.</summary>
-        internal const string DisplayName = "KillerPDF";
+        internal const string DisplayName = "PDF Office";
+
+        // Offline fork: never contact a release service from the application.
+        internal static bool NetworkUpdatesEnabled => false;
 
         /// <summary>Certificate subject fragment that unlocks the alias line on the About card. The
         /// subject is a legal name, so the card ties it back to the publicly known alias. A build

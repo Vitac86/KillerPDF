@@ -86,7 +86,7 @@ namespace KillerPDF.Services
         /// failure: with no internet this has to stay quiet. Times out fast.</summary>
         internal static async Task<string?> CheckAsync(Version? current)
         {
-            if (current is null) return null;
+            if (!AppInfo.NetworkUpdatesEnabled || current is null) return null;
             try
             {
                 using var http = NewClient(4);
@@ -244,6 +244,7 @@ namespace KillerPDF.Services
         /// that cannot be verified must not be installed.</summary>
         internal static async Task<string> DownloadAsync(string tag)
         {
+            if (!AppInfo.NetworkUpdatesEnabled) throw new InvalidOperationException("Network updates are disabled in PDF Office.");
             var target = Target();
             if (target.Unsupported) throw new InvalidOperationException("This copy is neither installed nor portable.");
             using var http = NewClient(90);
