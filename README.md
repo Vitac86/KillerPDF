@@ -1,18 +1,18 @@
-# PDF Office — minimal portable fork
+# PDF Office — Windows installer
 
-This is a modified fork of KillerPDF 1.9.8 by Steve the Killer. GPL-3.0 application; MPL-2.0 engine. Original licenses and attribution are retained. Changes: neutral red PDF icon, primary display name, disabled in-app update checks, explicit ONNX Runtime telemetry opt-out, and a blank manually opened issue form instead of prefilled crash diagnostics.
+A minimally modified fork of KillerPDF 1.9.8 by Steve the Killer (GPL-3.0 application; MPL-2.0 engine). Neutral red PDF icon, primary display name, disabled in-app update checks, explicit ONNX Runtime telemetry opt-out, and a blank issue form rather than a URL containing crash details. Original editing, URL downloads, links, OCR downloads, electronic signatures, TSA and certificate verification are retained.
 
-Original PDF editing, URL downloads, external links, OCR model downloads, signing, TSA and certificate verification are retained. No additional offline mode, firewall rules or functional restrictions are introduced. No independent dependency or traffic audit has been completed; the official native ONNX package still contains telemetry implementation.
+This is an unsigned development installer. The upstream Windows installation identifiers, file associations and registry integration are retained: do not install alongside an original KillerPDF installation. Some setup strings still use the upstream name. The standard installer requires the Windows .NET 10 Desktop Runtime x64 if not already installed. No independent binary or network audit has been completed.
 
-## Build for Windows
+## Build the standard installer
 
-Install the .NET SDK selected by global.json, then run from the repository root:
+Install the SDK selected by global.json and the Windows Desktop Runtime if needed, then run from the repository root:
 
 ```powershell
-.\build\build-portable.ps1 -Configuration Release -PackageKind Portable
+.\build\build-portable.ps1 -Configuration Release -PackageKind Installer
 ```
 
-Output: `bin\Release\net10.0-windows\publish\KillerPDF-Portable.exe`. GitHub Actions packages it under the name PDF-Office-Portable.exe.
+Output: `bin\Release\net10.0-windows\publish\KillerPDF.exe`. The PDF Office Installer GitHub Actions workflow packages it as PDF-Office-Setup.exe.
 
 ## Upstream documentation
 
