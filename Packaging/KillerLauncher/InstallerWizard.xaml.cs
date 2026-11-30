@@ -72,10 +72,8 @@ namespace KillerLauncher
                 PreviewHandler.IsChecked = false;
                 PreviewHandler.Visibility = Visibility.Collapsed;
             }
-            ImageBrush grain = CreateGrain();
-            GrainLayer.Background = grain;
-            SidebarGrain.Background = grain;
-            FrameGrain.Background = grain;
+            // PDF Office uses flat surfaces without film grain.
+            GrainLayer.Opacity = SidebarGrain.Opacity = FrameGrain.Opacity = 0;
             RenderPage();
         }
 

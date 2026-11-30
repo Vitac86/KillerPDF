@@ -139,7 +139,7 @@
                  ============================================================================ -->
 
             <!-- Type families -->
-            <FontFamily x:Key="UiFont">./Fonts/#Killer Sans UI, Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
+            <FontFamily x:Key="UiFont">Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
             <!-- Assembly-relative: release payloads run as KillerPDF.App.exe while legacy and
                  IDE builds run as KillerPDF.exe. Hard-coding either assembly name makes the
                  embedded wordmark faces silently fall back in the other build. The name after
@@ -149,14 +149,14 @@
                  Lacquer (OFL) for the app name and dialog headings, and Killer Sans (OFL) for the footer.
                  The wordmark sizes put the app name's capitals at 1.55x the height of Killer's, the
                  same as the websites. -->
-            <FontFamily x:Key="WordmarkFont">./Fonts/#Punktype</FontFamily>
-            <FontFamily x:Key="WordmarkFontPdf">./Fonts/#Lacquer</FontFamily>
+            <FontFamily x:Key="WordmarkFont">Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
+            <FontFamily x:Key="WordmarkFontPdf">Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
             <!-- The kit's Controls.xaml names the KillerPDF assembly, but a release build is
                  KillerPDF.App, so the dialogs' "PDF" found no Lacquer there and fell back to the
                  system font. A path relative to this file follows the real assembly name. -->
-            <FontFamily x:Key="WordmarkAccentFont">./Fonts/#Lacquer</FontFamily>
-            <FontFamily x:Key="BrandSansFont">./Fonts/#Killer Sans</FontFamily>
-            <FontFamily x:Key="MonoFont">./Fonts/#Killer Sans UI, Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
+            <FontFamily x:Key="WordmarkAccentFont">Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
+            <FontFamily x:Key="BrandSansFont">Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
+            <FontFamily x:Key="MonoFont">Segoe UI, Microsoft JhengHei UI, Nirmala UI</FontFamily>
             <FontFamily x:Key="IconFont">Segoe MDL2 Assets</FontFamily>
 
             <!-- Corner radii (one rounding scale for the whole app) -->

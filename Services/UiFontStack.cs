@@ -18,13 +18,13 @@ namespace KillerPDF.Services
             "Segoe UI, " + CjkFace(cultureName ?? "") + "Microsoft JhengHei UI, Nirmala UI";
 
         /// <summary>Killer Sans UI over the system faces: the interface stack.</summary>
-        internal static string For(string? cultureName) => "./Fonts/#Killer Sans UI, " + Fallbacks(cultureName);
+        internal static string For(string? cultureName) => Fallbacks(cultureName);
 
         /// <summary>Killer Sans over the system faces: the title bar's file name stack.</summary>
-        internal static string Title(string? cultureName) => "./Fonts/#Killer Sans, " + Fallbacks(cultureName);
+        internal static string Title(string? cultureName) => Fallbacks(cultureName);
 
         /// <summary>Lacquer over the interface stack: the heading stack.</summary>
-        internal static string Heading(string? cultureName) => "./Fonts/#Lacquer, " + For(cultureName);
+        internal static string Heading(string? cultureName) => Fallbacks(cultureName);
 
         /// <summary>A theme's own single face (98SE's Microsoft Sans Serif) over the system faces, so
         /// Chinese and Japanese text still lands on the language's CJK face (#490). A stack the
@@ -53,14 +53,14 @@ namespace KillerPDF.Services
         /// Sans UI at the stack's own line height (#490). A Chinese file name in an English interface scales the
         /// same way. The plain stack follows, so a missing composite file draws as the plain stack did.</summary>
         internal static string ScaledFor(string? cultureName) =>
-            "./Fonts/#Killer Sans UI " + CompositeTag(cultureName ?? "") + ", " + For(cultureName);
+            Fallbacks(cultureName);
 
         /// <summary>The title stack led by its composite family (Fonts/KillerSans-*.CompositeFont).</summary>
         internal static string ScaledTitle(string? cultureName) =>
-            "./Fonts/#Killer Sans " + CompositeTag(cultureName ?? "") + ", " + Title(cultureName);
+            Fallbacks(cultureName);
 
         /// <summary>Lacquer over the scaled interface stack.</summary>
-        internal static string ScaledHeading(string? cultureName) => "./Fonts/#Lacquer, " + ScaledFor(cultureName);
+        internal static string ScaledHeading(string? cultureName) => Fallbacks(cultureName);
 
 
         /// <summary>The composite family for the language's CJK face: SC (Microsoft YaHei UI), JP (Yu Gothic UI),

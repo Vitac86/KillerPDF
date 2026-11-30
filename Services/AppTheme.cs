@@ -47,7 +47,7 @@ namespace KillerPDF.Services
         /// <summary>The first-run theme and the token hooks, without touching saved settings.</summary>
         internal static void ConfigureTokens()
         {
-            ThemeManager.SetDefaults(Theme.Dark, dark: Accent.Green, light: Accent.Green, black: Accent.Green, se98: Accent.Blue);
+            ThemeManager.SetDefaults(Theme.Light, dark: Accent.Red, light: Accent.Red, black: Accent.Red, se98: Accent.Blue);
             ThemeManager.AppTokens = null;
             ThemeManager.AppDerivedTokens = AppDerivedTokens;
         }
@@ -90,6 +90,75 @@ namespace KillerPDF.Services
             // tab's left edge. 98SE already pads its tabs 8px and needs nothing more.
             d["TabLabelInset"] = theme == Theme.SE98 ? new Thickness(0) : new Thickness(7, 0, 0, 0);
 
+            // Neutral office styling for the two everyday themes; retain all other upstream themes.
+            if (theme is Theme.Light or Theme.Dark)
+            {
+                bool light = theme == Theme.Light;
+                SolidColorBrush Brush(string hex)
+                {
+                    var value = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+                    value.Freeze();
+                    return value;
+                }
+                void SetBrush(string key, string hex) => d[key] = Brush(hex);
+                var surfaces = light
+                    ? new Dictionary<string, string> {
+                        ["BackgroundBrush"] = "#F3F4F6", ["SurfaceBrush"] = "#FFFFFF",
+                        ["PaneBrush"] = "#FFFFFF", ["TitleBarBrush"] = "#F8F9FA",
+                        ["FooterBackgroundBrush"] = "#F3F4F6", ["BgRecentPanel"] = "#FFFFFF",
+                        ["AnnotationBarBrush"] = "#F8F9FA", ["BgCanvas"] = "#E5E7EB",
+                        ["TableHeaderBrush"] = "#F3F4F6", ["MenuBackgroundBrush"] = "#FFFFFF",
+                        ["FileDialogPaneBrush"] = "#F3F4F6", ["CardBorderBrush"] = "#D1D5DB",
+                        ["PaneBorderBrush"] = "#D1D5DB", ["AppBorderBrush"] = "#D1D5DB",
+                        ["InputBorderBrush"] = "#C4C9CF", ["MenuBorderBrush"] = "#D1D5DB",
+                        ["MenuSeparatorBrush"] = "#E5E7EB", ["TextBrush"] = "#30343B",
+                        ["ChromeTextBrush"] = "#30343B", ["MenuTextBrush"] = "#30343B",
+                        ["MutedTextBrush"] = "#555F6B", ["DimTextBrush"] = "#626C78",
+                        ["RowHoverBrush"] = "#E9EDF2", ["MenuHoverBrush"] = "#E9EDF2",
+                        ["SurfaceHoverBrush"] = "#E9EDF2", ["SettingsOpenRowBg"] = "#E9EDF2"
+                    }
+                    : new Dictionary<string, string> {
+                        ["BackgroundBrush"] = "#1E2126", ["SurfaceBrush"] = "#292D33",
+                        ["PaneBrush"] = "#25292F", ["TitleBarBrush"] = "#25292F",
+                        ["FooterBackgroundBrush"] = "#25292F", ["BgRecentPanel"] = "#292D33",
+                        ["AnnotationBarBrush"] = "#292D33", ["BgCanvas"] = "#191C20",
+                        ["TableHeaderBrush"] = "#30353D", ["MenuBackgroundBrush"] = "#292D33",
+                        ["FileDialogPaneBrush"] = "#25292F", ["CardBorderBrush"] = "#424851",
+                        ["PaneBorderBrush"] = "#424851", ["AppBorderBrush"] = "#424851",
+                        ["InputBorderBrush"] = "#555D68", ["MenuBorderBrush"] = "#424851",
+                        ["MenuSeparatorBrush"] = "#424851", ["TextBrush"] = "#E7E9ED",
+                        ["ChromeTextBrush"] = "#E7E9ED", ["MenuTextBrush"] = "#E7E9ED",
+                        ["MutedTextBrush"] = "#B8C0CA", ["DimTextBrush"] = "#A5AEB9",
+                        ["RowHoverBrush"] = "#363D46", ["MenuHoverBrush"] = "#363D46",
+                        ["SurfaceHoverBrush"] = "#363D46", ["SettingsOpenRowBg"] = "#363D46"
+                    };
+                foreach (var entry in surfaces) SetBrush(entry.Key, entry.Value);
+                if (accent == Accent.Red)
+                {
+                    foreach (string key in new[] { "PrimaryBrush", "HeaderLineBrush", "OutlineBtnBrush", "AccentLogo", "RadioAccent", "SelectionAccent", "InstallBtnBg", "FooterAccentBrush" })
+                        SetBrush(key, light ? "#B92B35" : "#F08087");
+                    SetBrush("PrimaryHoverBrush", light ? "#A4242D" : "#F49AA0");
+                    SetBrush("PrimaryPressedBrush", light ? "#8F2028" : "#E76C75");
+                    SetBrush("SelectionBg", light ? "#B92B35" : "#A62C36");
+                    SetBrush("RowSelectedBrush", light ? "#B92B35" : "#A62C36");
+                    SetBrush("SelectionFg", "#FFFFFF");
+                    SetBrush("OnPrimaryBrush", light ? "#FFFFFF" : "#202124");
+                }
+                foreach (string key in new[] { "GrainOpacity", "IconShadowOpacity", "WordmarkShadowOpacity", "WordmarkAccentShadowOpacity", "PaneShadowOpacity", "BarShadowOpacity", "HeaderShadowOpacity", "AboutIconShadowOpacity", "ShortcutHeaderShadowOpacity" })
+                    if (d.Contains(key)) d[key] = 0.0;
+                foreach (string key in new[] { "FlyoutShadowOpacity", "AboutShadowOpacity" })
+                    if (d.Contains(key)) d[key] = 0.18;
+                d["TextStroke"] = null;
+                d["TextStrokeSoft"] = null;
+                d["PlainTitleVisibility"] = Visibility.Visible;
+                d["WordmarkVisibility"] = Visibility.Collapsed;
+                d["DialogPlainTitleVisibility"] = Visibility.Visible;
+                d["DialogWordmarkVisibility"] = Visibility.Collapsed;
+                var font = new FontFamily(UiFontStack.Fallbacks(ThemeManager.UiLanguage));
+                foreach (string key in new[] { "ChromeFontFamily", "UiFont", "MonoFont", "MenuFontFamily" })
+                    d[key] = font;
+            }
+
             var app = Application.Current;
             if (app == null) return;
             // App.xaml owns startup fallbacks for these legacy aliases, and local application
@@ -101,10 +170,10 @@ namespace KillerPDF.Services
             appResources["RadControl"] = d["ControlCornerRadius"];
             appResources["UiFont"] = d["UiFont"];
             // App.xaml's MonoFont is the same interface stack, so it follows the language too.
-            appResources["MonoFont"] = ThemeManager.KillerSansUiStack;
+            appResources["MonoFont"] = theme is Theme.Light or Theme.Dark ? d["UiFont"] : ThemeManager.KillerSansUiStack;
             // BrandSansFont (toolbar captions, the sidebar heading) was bare Killer Sans, so Chinese and
             // Japanese text fell to Windows' own fallback instead of the language's face (#490).
-            appResources["BrandSansFont"] = ThemeManager.KillerSansTitleStack;
+            appResources["BrandSansFont"] = theme is Theme.Light or Theme.Dark ? d["UiFont"] : ThemeManager.KillerSansTitleStack;
             // One SystemIdle pass to nudge any elements whose effective value didn't auto-update
             // (e.g. ControlTemplate trigger bindings with TargetName that missed the per-key signal).
             app.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (Action)RefreshIcons);
