@@ -1,4 +1,26 @@
-# PDF Office — Windows installer
+# PDF Office for Windows x64
+
+## Portable edition
+
+Extract the ZIP into a writable folder and run `PDF-Office-Portable.exe` as a standard user.
+The portable build includes the x64 .NET 10 Desktop Runtime. Its bootstrapper uses Windows'
+.NET Framework 4.8. No setup, elevation or machine-wide .NET 10 installation is required.
+The launcher extracts verified files under the current user profile for each session.
+Keep the adjacent `PDFOffice-Data` folder private as it may contain signatures and settings.
+This build is unsigned. Follow your organization's software policy.
+
+To build it locally on Windows with the SDK selected by global.json, run
+
+```powershell
+.\build\build-portable.ps1 -Configuration Release -PackageKind Portable
+.\build\Test-GuiStartup.ps1 -ExePath 'bin\Release\net10.0-windows\publish\KillerPDF-Portable.exe'
+```
+
+The portable workflow validates the runtime and tests both the inner app and the delivered
+launcher before archiving the executable with its license and corresponding source.
+Rebuild to pick up .NET servicing updates.
+
+## Standard installer and project background
 
 A minimally modified fork of KillerPDF 1.9.8 by Steve the Killer (GPL-3.0 application; MPL-2.0 engine). Neutral red PDF icon, primary display name, disabled in-app update checks, explicit ONNX Runtime telemetry opt-out, and a blank issue form rather than a URL containing crash details. Original editing, URL downloads, links, OCR downloads, electronic signatures, TSA and certificate verification are retained.
 

@@ -1,5 +1,6 @@
 using KillerPDF.Shell;
 using System.IO;
+using System.Security.Principal;
 using System.Windows;
 using System.Windows.Threading;
 using KillerPDF.Services;
@@ -81,6 +82,18 @@ public partial class App
             if (e.Args.Length != 1)
                 throw new ArgumentException("--startup-smoke cannot be combined with files or other commands.");
             Record($"START version={AppVersion.Display} pid={Environment.ProcessId}");
+            using (var identity = WindowsIdentity.GetCurrent())
+            {
+                bool admin = new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
+                Record($"Administrator={admin}");
+            }
+            foreach (var assembly in new[] { typeof(object).Assembly, typeof(Window).Assembly })
+            {
+                bool local = string.Equals(Path.GetDirectoryName(assembly.Location),
+                    Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory), StringComparison.OrdinalIgnoreCase);
+                Record($"{assembly.GetName().Name} app-local={local}");
+            }
+            Record($"Runtime={Environment.Version}");
             Record($"Isolated data root={AppDataPaths.UserRoot}; temp root={TempDir}");
             watchdog = new System.Threading.Timer(_ =>
             {

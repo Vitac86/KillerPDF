@@ -1,0 +1,88 @@
+name: PDF Office Portable x64
+
+on:
+  push:
+    branches:
+      - pdf-office/portable-x64
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  ORT_DISABLE_TELEMETRY: '1'
+
+jobs:
+  portable:
+    if: github.repository == 'Vitac86/KillerPDF'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.4xx'
+      - name: Build self-contained portable launcher
+        shell: powershell
+        run: .\build\build-portable.ps1 -Configuration Release -PackageKind Portable
+      - name: Verify the bundled desktop runtime and start the application
+        shell: pwsh
+        run: |
+          $bin = 'bin\Release\net10.0-windows'
+          $payload = Join-Path $bin 'portable-package\payload'
+          $runtime = (Get-Content "$payload\KillerPDF.App.runtimeconfig.json" -Raw | ConvertFrom-Json).runtimeOptions
+          $runtime | ConvertTo-Json -Depth 6
+          if ($runtime.framework -or $runtime.frameworks) { throw 'Unexpected shared framework dependency.' }
+          foreach ($name in 'Microsoft.NETCore.App','Microsoft.WindowsDesktop.App') {
+            if (-not ($runtime.includedFrameworks | Where-Object { $_.name -eq $name -and $_.version -like '10.0.*' })) {
+              throw "Missing $name 10.0"
+            }
+          }
+          foreach ($file in 'coreclr.dll','hostfxr.dll','hostpolicy.dll','PresentationFramework.dll') {
+            if (-not (Test-Path "$payload\$file" -PathType Leaf)) { throw "Missing $file" }
+          }
+          $proof = "$env:RUNNER_TEMP\pdf-office-smoke\inner"
+          .\build\Test-GuiStartup.ps1 -ExePath "$payload\KillerPDF.App.exe" -EvidenceDirectory $proof
+          Get-Content "$proof\startup.log"
+          New-Item -ItemType Directory -Path dist\Source -Force | Out-Null
+          Copy-Item "$bin\publish\KillerPDF-Portable.exe" dist\PDF-Office-Portable.exe
+      - name: Test the actual EXE under a standard Windows account
+        shell: powershell
+        env:
+          PDF_TEST_HOST: ${{ runner.environment }}
+        run: .\build\Test-PortableStandardUser.ps1 -ExePath dist\PDF-Office-Portable.exe -EvidenceDirectory "$env:RUNNER_TEMP\pdf-office-smoke\portable"
+      - name: Include instructions and corresponding source
+        shell: pwsh
+        run: |
+          Get-Content docs\Portable-ru.txt -Raw -Encoding utf8 | Set-Content dist\START-HERE.txt -Encoding utf8BOM
+          Copy-Item LICENSE dist\Source\LICENSE
+          git archive --format=zip --output=dist/Source/PDF-Office-source.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
+          git rev-parse HEAD | Set-Content dist\Source\SOURCE-COMMIT.txt
+          Push-Location dist
+          try {
+            Get-ChildItem -File -Recurse | Sort-Object FullName | ForEach-Object {
+              '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), (Resolve-Path $_.FullName -Relative)
+            } | Tee-Object -Variable sums
+            $sums | Set-Content SHA256SUMS.txt -Encoding utf8
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDF-Office-Portable-Windows-x64
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+      - name: Show test results
+        if: always()
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP\pdf-office-smoke"
+          if (Test-Path $dir) {
+            Get-ChildItem $dir -Recurse -File -Filter *.log | ForEach-Object {
+              Write-Host "=== $($_.FullName) ==="
+              Get-Content -LiteralPath $_.FullName
+            }
+          }
