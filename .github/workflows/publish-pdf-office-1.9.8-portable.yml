@@ -1,0 +1,82 @@
+name: Publish PDF Office 1.9.8 Portable
+
+on:
+  push:
+    branches: ['pdf-office/release-1.9.8-portable']
+    paths: ['.github/workflows/publish-pdf-office-1.9.8-portable.yml']
+
+permissions: {}
+
+concurrency:
+  group: publish-pdf-office-1-9-8-portable
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Vitac86/KillerPDF' && github.ref == 'refs/heads/pdf-office/release-1.9.8-portable'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      TAG: v1.9.8-portable
+      SOURCE: '4b8a65bca688f037c6cfd1332a889539aecb365c'
+      ARCHIVE: 'PDF_Office_1.9.8_Portable_Windows_x64.zip'
+      SHA256: 'e95d108b5a0d239cb461b0c425630d27ca81955d2b63be36cbe0636e85b589a4'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # No source checkout or build. Publish only the already verified Actions ZIP.
+      - name: Fetch and verify the exact Windows artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          gh api "$api/actions/runs/52529925064" | jq -e --arg sha "$SOURCE" '.head_sha == $sha and .conclusion == "success"'
+          gh api "$api/actions/artifacts/18147563173" | jq -e --arg digest "sha256:$SHA256" --arg sha "$SOURCE" '.digest == $digest and .workflow_run.head_sha == $sha and .expired == false'
+          gh api "$api/actions/artifacts/18147563173/zip" > "$ARCHIVE"
+          printf '%s  %s\n' "$SHA256" "$ARCHIVE" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq "$ARCHIVE"
+          test "$(unzip -p "$ARCHIVE" Source/SOURCE-COMMIT.txt | tr -d '\r\n')" = "$SOURCE"
+      - name: Publish new Portable release without changing an existing tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" |
+            jq -e --arg ref "refs/tags/$TAG" 'all(.[]; .ref != $ref)'
+          cat > notes.md <<'END_NOTES'
+          Переносная версия PDF Office для Windows 10 и 11 (x64) на базе KillerPDF 1.9.8.
+
+          ### Как запустить
+
+          1. Скачайте [PDF_Office_1.9.8_Portable_Windows_x64.zip](https://github.com/Vitac86/KillerPDF/releases/download/v1.9.8-portable/PDF_Office_1.9.8_Portable_Windows_x64.zip).
+          2. Распакуйте ZIP в отдельную папку, где можно сохранять файлы, например в «Документы».
+          3. Запустите `PDF-Office-Portable.exe` обычным двойным щелчком.
+
+          Установка и права администратора не нужны. В комплект входит .NET 10 Desktop Runtime 10.0.16. Для загрузчика требуется .NET Framework 4.8, который обычно уже есть в современных версиях Windows 10 и 11.
+
+          Программа сохраняет пользовательские настройки рядом с EXE в папке `PDFOffice-Data`. Не передавайте её другим людям — в ней могут храниться подписи и другие личные данные.
+
+          ### Проверка сборки
+
+          [Проверка на Windows](https://github.com/Vitac86/KillerPDF/actions/runs/52529925064) подтвердила запуск главного окна и открытие выбора темы под обычной учётной записью. Приложение загрузило .NET и WPF из комплекта. Сборка без цифровой подписи.
+
+          Контрольная сумма SHA-256 для ZIP
+
+          ```text
+          e95d108b5a0d239cb461b0c425630d27ca81955d2b63be36cbe0636e85b589a4
+          ```
+
+          Архив содержит русскую инструкцию и папку `Source` с лицензией и исходным кодом этой сборки.
+          END_NOTES
+          gh release create "$TAG" "$ARCHIVE" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --target "$SOURCE" --prerelease --title "PDF Office 1.9.8 Portable (Windows x64)" --notes-file notes.md
+      - name: Verify the published download
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" | jq -e --arg sha "$SOURCE" '.object.sha == $sha'
+          curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ARCHIVE" -o public.zip
+          printf '%s  public.zip\n' "$SHA256" | sha256sum --check -
